@@ -118,7 +118,6 @@ a {
 
 /* Keep the existing frame on standalone phone illustrations in the case body. */
 .case-media:has(img:is(
-  [src="/images/cases/vtb-push-onboarding/img-1.png"],
   [src="/images/cases/ykt-jobs/profession-flows.png"],
   [src="/images/cases/ykt-jobs/img-8.png"]
 )) {
