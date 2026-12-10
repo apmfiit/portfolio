@@ -85,7 +85,12 @@
           "The cluster raises push penetration. More clients on pushes and fewer on SMS means lower costs — SMS are expensive, pushes are practically free, so the strategy is to move communications to pushes wherever we can.",
           "Sounds simple, but there are a lot of obstacles on the way. One of them — an inconvenient enablement flow — is what I took on."
         ]
-      }
+      },
+      "images": [
+        {
+          "src": "/images/vtb-push-case-image-notifications.png"
+        }
+      ]
     },
     {
       "id": "task",
