@@ -119,7 +119,6 @@ a {
 /* Keep the existing frame on illustrations made only of phone mockups. */
 .case-media:has(img:is(
   [src="/images/vtb-push-case-cover.png"],
-  [src="/images/vtb-push-case-image-notifications.png"],
   [src="/images/cases/vtb-push-onboarding/img-1.png"],
   [src="/images/cases/ykt-jobs/profession-flows.png"],
   [src="/images/cases/ykt-jobs/img-8.png"],
