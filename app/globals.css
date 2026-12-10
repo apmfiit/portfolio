@@ -111,9 +111,21 @@ a {
 /* Shared case surfaces: no layout-changing border, no image cropping. */
 .case-media {
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 13px;
   outline: 1px solid var(--image-edge);
   outline-offset: -1px;
+}
+
+/* Keep the existing frame on illustrations made only of phone mockups. */
+.case-media:has(img:is(
+  [src="/images/vtb-push-case-cover.png"],
+  [src="/images/vtb-push-case-image-notifications.png"],
+  [src="/images/cases/vtb-push-onboarding/img-1.png"],
+  [src="/images/cases/ykt-jobs/profession-flows.png"],
+  [src="/images/cases/ykt-jobs/img-8.png"],
+  [src="/images/cases/ykt-pickup/edaykt-case-cover.png"]
+)) {
+  border-radius: 8px;
 }
 
 .case-media-caption {
