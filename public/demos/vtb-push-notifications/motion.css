@@ -1,0 +1,78 @@
+.ios .notifications {
+  --in-app-enter: 1000ms;
+  --in-app-sway: 6px;
+  --in-app-ease-x: cubic-bezier(.28, 1.2, .6, 1);
+  --in-app-ease-y: cubic-bezier(.12, 1.6, .45, 1);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .ios .notifications {
+    --in-app-ease-x: linear(0, 0.0228 2.5%, 0.0813 5%, 0.1629 7.5%, 0.2577 10%,
+      0.358 12.5%, 0.4579 15%, 0.5531 17.5%, 0.641 20%, 0.7198 22.5%, 0.7886 25%,
+      0.8472 27.5%, 0.8961 30%, 0.9358 32.5%, 0.9671 35%, 0.9911 37.5%, 1.0088 40%,
+      1.0211 42.5%, 1.0291 45%, 1.0336 47.5%, 1.0354 50%, 1.0325 52.5%, 1.0273 55%,
+      1.0222 57.5%, 1.0175 60%, 1.0101 65%, 1.0053 70%, 1.0025 75%, 1.001 80%,
+      1.0003 85%, 1 90%, 0.9999 95%, 1 100%);
+    --in-app-ease-y: linear(0, 0 2.5%, 0 5%, 0 7.5%, 0.0095 10%, 0.1925 12.5%,
+      0.4728 15%, 0.7335 17.5%, 0.9229 20%, 1.0328 22.5%, 1.0781 25%, 1.0774 27.5%,
+      1.0535 30%, 1.0296 32.5%, 1.0125 35%, 1.0025 37.5%, 0.9981 40%, 0.997 42.5%,
+      0.9974 45%, 0.9983 47.5%, 0.9991 50%, 0.9996 52.5%, 0.9999 55%, 1.0001 57.5%,
+      1.0001 60%, 1.0001 65%, 1 70%, 1 75%, 1 80%, 1 85%, 1 90%, 1 95%, 1 100%);
+  }
+}
+.notification-slot { visibility: hidden; transform: translateY(var(--stack-offset, 0px)) }
+.ios .notification-slot[data-shifting] { transition: transform var(--in-app-enter) var(--in-app-ease-x) }
+.notification-slot[data-visible] { visibility: visible }
+.ios :is(.scale-x,.scale-y) { transform-origin: 50% calc(100% + 28px) }
+.ios .notification-slot[data-visible] .scale-x { animation: expand-x var(--in-app-enter) var(--in-app-ease-x) both }
+.ios .notification-slot[data-visible] .scale-y { animation: expand-y var(--in-app-enter) var(--in-app-ease-y) both }
+.ios .notification-slot[data-visible] .lift { animation: in-app-sway var(--in-app-enter) linear both }
+.ios .notification-slot[data-visible] .card-content { animation: reveal-content 150ms linear 270ms both }
+@keyframes expand-x { from { transform: scaleX(.065) } to { transform: none } }
+@keyframes expand-y { from { transform: scaleY(.1) } to { transform: none } }
+@keyframes reveal-content { from { opacity: 0 } to { opacity: 1 } }
+@keyframes in-app-sway{
+  0%   {transform:translateY(0)}
+  25%  {transform:translateY(0)}
+  29%  {transform:translateY(calc(var(--in-app-sway) * .52))}
+  34%  {transform:translateY(calc(var(--in-app-sway) * .97))}
+  39%  {transform:translateY(var(--in-app-sway))}
+  44%  {transform:translateY(calc(var(--in-app-sway) * .80))}
+  49%  {transform:translateY(calc(var(--in-app-sway) * .56))}
+  54%  {transform:translateY(calc(var(--in-app-sway) * .39))}
+  59%  {transform:translateY(calc(var(--in-app-sway) * .22))}
+  66%  {transform:translateY(0)}
+  100% {transform:translateY(0)}
+}
+
+.android .notifications {
+  --samsung-enter: 464ms;
+  --samsung-ease: cubic-bezier(.4, 0, .2, 1);
+}
+.android .notification-slot[data-shifting] { transition: transform var(--samsung-enter) var(--samsung-ease) }
+.android .notification-slot[data-visible] .card {
+  animation: samsung-expand var(--samsung-enter) var(--samsung-ease);
+}
+.android .notification-slot[data-visible] .card-content {
+  animation: samsung-reveal var(--samsung-enter) linear;
+}
+@keyframes samsung-expand {
+  from {
+    transform: translateY(-100%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+@keyframes samsung-reveal {
+  from, 40% { opacity: 0 }
+  40% { animation-timing-function: cubic-bezier(.4, 0, 1, 1) }
+  to { opacity: 1 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ios,.android) .notification-slot[data-shifting] { transition: none }
+  .ios .notification-slot[data-visible] :is(.scale-x,.scale-y,.lift,.card-content),
+  .android .notification-slot[data-visible] :is(.card,.card-content) { animation: none }
+}
