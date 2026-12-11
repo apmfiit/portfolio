@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     ".agents/**",
     "prototypes/**",
     "lib/vendor/*.mjs",
+    "public/demos/vtb-push-notifications/vendor/motion/motion-15.0.2.js",
   ]),
 ]);
 
