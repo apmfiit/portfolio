@@ -22,10 +22,14 @@ for (const locale of ["ru", "en"]) {
 // Exercise the actual TSX text splitters, not a duplicated implementation.
 for (const prefix of ["", "/en"]) {
   const html = fs.readFileSync(path.join(root, "out", prefix, "work/vtb-push-onboarding/index.html"), "utf8");
+  assert.ok(html.includes('data-vtb-push-demo="true"'), "VTB case must include the push notification demo");
   assert.ok(html.includes('data-vtb-ecosystem="live"'), "VTB case must include its live ecosystem diagram");
   assert.ok(!/<img[^>]+src="\/images\/cases\/vtb-push-onboarding\/img-2\.png"/.test(html), "Static ecosystem image must be replaced");
 }
 assert.ok(fs.statSync(path.join(root, "out/images/vtb-ecosystem/omega-ui-geometric-vf.ttf")).size > 0, "Omega UI font must ship with the diagram");
+
+const pushDemo = fs.readFileSync(path.join(root, "out/demos/vtb-push-notifications/index.html"), "utf8");
+assert.ok(pushDemo.includes('id="replay"') && pushDemo.includes('id="toggle"'), "Push demo must ship playback controls");
 
 // Catch prefix optimization regressions in the shipped CSS, not just the source.
 const chunks = path.join(root, "out/_next/static/chunks");

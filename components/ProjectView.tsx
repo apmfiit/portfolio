@@ -10,6 +10,7 @@ import { FadeIn } from "./FadeIn";
 import { Footer } from "./Footer";
 import { TableOfContents } from "./TableOfContents";
 import { ZoomableImage } from "./ZoomableImage";
+import { VtbPushDemo } from "./VtbPushDemo";
 import { VtbEcosystem } from "./VtbEcosystem";
 import styles from "./ProjectTypography.module.css";
 import { NotificationPipeline } from "./NotificationPipeline";
@@ -308,6 +309,7 @@ function CaseFigure({
   const w = m?.w ?? 1600;
   const h = m?.h ?? 1000;
   const isGif = m?.format === "gif";
+  const isPushDemo = src === "/images/vtb-push-case-image-notifications.png";
   const isEcosystem = src === "/images/cases/vtb-push-onboarding/img-2.png";
   const ratio = m ? m.w / m.h : 1.6;
   // Only genuinely phone-proportioned shots (clearly taller than wide) cap narrow;
@@ -332,6 +334,8 @@ function CaseFigure({
       >
         {isEcosystem ? (
           <VtbEcosystem />
+        ) : isPushDemo ? (
+          <VtbPushDemo title={alt} poster={src} />
         ) : isGif ? (
           <Image
             src={src}

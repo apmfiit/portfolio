@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="171.41" height="3.38246" viewBox="0 0 171.41 3.38246" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Speaker" opacity="0.4" filter="url(#filter0_d_0_757)">
+<path d="M0.675784 0H170.734L168.053 1.2697C167.23 1.65966 166.331 1.86194 165.42 1.86194H5.98963C5.07875 1.86194 4.17924 1.65966 3.35605 1.2697L0.675784 0Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_d_0_757" x="0" y="0" width="171.41" height="3.38246" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.84473"/>
+<feGaussianBlur stdDeviation="0.337892"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.32 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_757"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_757" result="shape"/>
+</filter>
+</defs>
+</svg>
