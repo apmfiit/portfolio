@@ -9,17 +9,83 @@
 .tag { color: #28733d; }
 .template { padding: 18px; font-family: ui-monospace, monospace; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
 .template span { color: #225bbb; }
-.preview { display: flex; align-items: center; justify-content: center; isolation: isolate; padding: 56px 20px 64px; border-radius: 16px; background: radial-gradient(ellipse at 52% 0%, #305e9f 0%, transparent 65%), radial-gradient(ellipse at 75% 100%, #36a7df 0%, transparent 65%), radial-gradient(ellipse at 30% 100%, #76b8f5 0%, transparent 60%), linear-gradient(110deg, #c4e9f5, #85c9ef 55%, #bde9f6); }
-.stack { position: relative; width: 100%; max-width: 386px; }
-.outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.push { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; max-width: 386px; min-height: 64px; padding: 14px; border-radius: 23px; color: #fff; background: rgb(35 58 82 / 72%); -webkit-backdrop-filter: blur(32px) saturate(150%); backdrop-filter: blur(32px) saturate(150%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 32%), inset 0 -1px 0 rgb(255 255 255 / 18%), 0 0 0 .5px rgb(0 0 0 / 65%), 0 8px 15px rgb(0 0 0 / 2%); font-family: "SF Pro", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 20px; letter-spacing: 0; font-variation-settings: "wdth" 100; }
-.stack::before { content: ""; position: absolute; z-index: -1; left: 10px; right: 10px; height: 100%; bottom: -8px; border-radius: 23px; background: rgb(35 58 82 / 42%); box-shadow: 0 .5px 0 rgb(255 255 255 / 35%); pointer-events: none; }
-.appIcon { display: flex; align-items: center; justify-content: center; flex: 0 0 38.333px; height: 38.333px; border-radius: 10px; overflow: hidden; background: #075dce; color: white; }
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  padding: 32px 16px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 52% 0%, #305e9f 0%, transparent 65%),
+    radial-gradient(ellipse at 75% 100%, #36a7df 0%, transparent 65%),
+    radial-gradient(ellipse at 30% 100%, #76b8f5 0%, transparent 60%),
+    linear-gradient(110deg, #c4e9f5, #85c9ef 55%, #bde9f6);
+}
+
+.push {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 362px);
+  padding: 12px 14px;
+  border-radius: 24px;
+  color: white;
+  background: rgb(13 33 60 / 34%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font: 400 15px/18px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  letter-spacing: -.23px;
+  font-synthesis: none;
+}
+
+.glass, .edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass { z-index: -2; }
+.edge {
+  overflow: visible;
+  z-index: 1;
+}
+
+.push::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffffff17, #14294538 60%, #ffffff12);
+
+  -webkit-backdrop-filter: blur(7px) saturate(135%);
+  backdrop-filter: blur(7px) saturate(135%);
+}
+
+.appIcon {
+  flex: 0 0 38.33px;
+  height: 38.33px;
+  background: url("/demos/vtb-push-notifications/assets/1226314875db35f5.svg") center / contain no-repeat;
+}
+
 .message { min-width: 0; flex: 1; }
-.appRow { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 2px; font-size: 15px; font-weight: 590; line-height: 20px; }
-.appRow > span:first-child { letter-spacing: .15px; }
-.time { flex-shrink: 0; color: rgb(255 255 255 / 55%); font-size: 15px; font-weight: 400; }
-.appIcon path { fill: white; }
+.appRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-weight: 590;
+  line-height: 17.5px;
+}
+.time { color: #ffffffb3; font-size: 13px; font-weight: 400; }
+
 :global(:root[data-theme="dark"]) .tag { color: #8bd7a0; }
 :global(:root[data-theme="dark"]) .template span { color: #90baff; }
 @media (prefers-color-scheme: dark) {
