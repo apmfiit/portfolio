@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Local SF Pro";
+  src: local("SFPro-Regular"), local("SF Pro");
+  font-weight: 1 1000;
+}
+@font-face {
+  font-family: "One UI Sans";
+  src: url("assets/fonts/one-ui-sans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Samsung Number Default";
+  src: url("assets/fonts/samsung-number-default.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}

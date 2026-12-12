@@ -1,21 +1,4 @@
-@font-face {
-  font-family: "Local SF Pro";
-  src: local("SFPro-Regular"), local("SF Pro");
-  font-weight: 1 1000;
-}
-@font-face {
-  font-family: "One UI Sans";
-  src: url("assets/fonts/one-ui-sans.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Samsung Number Default";
-  src: url("assets/fonts/samsung-number-default.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-}
-:root {
+.push-demo {
   --white: #fff;
   --black: #000;
   --canvas: #f9f9f8;
@@ -32,7 +15,7 @@
   --ios-glass-shadow: 0 8px 40px rgb(0 0 0 / 20%);
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--canvas); font-family: var(--font-ios); font-synthesis: none }
+.push-demo { position: relative; background: var(--canvas); font-family: var(--font-ios); font-synthesis: none }
 .stage { height: 100svh; overflow: hidden; position: relative; }
 .artboard { position: absolute; width: 1920px; height: 1200px; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(var(--stage-scale,1)); }
 .device, .iphone-bezel, .ios-screen, .ios-clock, .ios-date, .ios-status, .android-status,
@@ -105,7 +88,7 @@ body { margin: 0; background: var(--canvas); font-family: var(--font-ios); font-
 .speaker { top: 0; left: 50%; transform: translateX(-50%) }
 .highlight { top: 8.93px; right: 6.1px; transform: rotate(-138.69deg) scaleY(-1) }
 .playback-controls {
-  position: fixed;
+  position: absolute;
   inset: 0 0 auto;
   display: flex;
   justify-content: space-between;
@@ -130,7 +113,9 @@ body { margin: 0; background: var(--canvas); font-family: var(--font-ios); font-
 .playback-controls button:hover { background: #eaeaea }
 .playback-controls button:focus-visible { outline: 2px solid #1d72ff; outline-offset: 3px }
 @media (max-width: 600px) {
-  :root:not([data-embed]) .stage { height: auto; padding: 56px 0 20px; overflow: visible }
-  :root:not([data-embed]) .artboard { position: static; transform: none; width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; gap: 36px }
-  :root:not([data-embed]) .device { position: relative; top: 0; left: 0; zoom: var(--mobile-scale, .8) }
+  .push-demo:not([data-embed]) .stage { height: auto; padding: 56px 0 20px; overflow: visible }
+  .push-demo:not([data-embed]) .artboard { position: static; transform: none; width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; gap: 36px }
+  .push-demo:not([data-embed]) .device { position: relative; top: 0; left: 0; zoom: var(--mobile-scale, .8) }
 }
+
+.push-demo[data-embed] .stage { height: auto; aspect-ratio: 8 / 5 }

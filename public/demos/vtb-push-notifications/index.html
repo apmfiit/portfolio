@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f9f8">
   <title>Уведомления ВТБ</title>
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
-  <script type="module" src="morph-icon.js"></script>
-  <script defer src="prototype.js"></script>
+  <script type="module">
+    import { startDemo } from "./prototype.js";
+    const demo = document.querySelector(".push-demo");
+    if (new URLSearchParams(location.search).has("embed")) demo.dataset.embed = "";
+    startDemo(demo);
+  </script>
 </head>
-<body>
-  <main class="stage" aria-label="Уведомления на экранах блокировки">
+<body style="margin: 0">
+<div class="push-demo">
+  <div role="region" class="stage" aria-label="Уведомления на экранах блокировки">
     <div class="artboard">
       <section class="device ios" aria-label="iPhone">
         <div class="ios-screen">
@@ -46,7 +52,7 @@
         </div>
       </section>
     </div>
-  </main>
+  </div>
   <div class="playback-controls" role="group" aria-label="Управление анимацией">
     <button id="replay" type="button" aria-label="Повторить" disabled>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -58,5 +64,6 @@
       <morph-icon name="play" aria-hidden="true"></morph-icon>
     </button>
   </div>
+</div>
 </body>
 </html>

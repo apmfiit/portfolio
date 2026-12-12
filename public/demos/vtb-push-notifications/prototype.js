@@ -1,6 +1,4 @@
-if (new URLSearchParams(location.search).has('embed')) {
-  document.documentElement.dataset.embed = '';
-}
+import "./morph-icon.js";
 
 const notifications = [
   {
@@ -31,7 +29,7 @@ function element(tag, className, text) {
 
 function icon(file, className) {
   const image = element('img', className);
-  image.src = 'assets/' + file;
+  image.src = new URL('assets/' + file, import.meta.url).href;
   image.alt = '';
   image.draggable = false;
   return image;
@@ -66,125 +64,140 @@ function notificationCard(message, platform) {
   return slot;
 }
 
-const stacks = [...document.querySelectorAll('.notifications')];
-for (const stack of stacks) {
-  const platform = stack.closest('.ios') ? 'ios' : 'android';
-  stack.append(...notifications.map(message => notificationCard(message, platform)));
-}
-
-function fitArtboard() {
-  const desktop = Math.min(innerWidth / 1920, innerHeight / 1200);
-  const mobile = Math.min(1, (document.documentElement.clientWidth - 32) / 450);
-  document.documentElement.style.setProperty('--stage-scale', desktop);
-  document.documentElement.style.setProperty('--mobile-scale', mobile);
-}
-fitArtboard();
-window.addEventListener('resize', fitArtboard);
-
-function insertAtTop(stack, index) {
-  const slots = [...stack.children];
-  const gap = parseFloat(getComputedStyle(stack).rowGap);
-  const reservedHeight = slots.slice(0, index).reduce((height, slot) =>
-    height + parseFloat(getComputedStyle(slot).height) + gap, 0);
-
-  for (const slot of slots.slice(index)) {
-    if (slot.hasAttribute('data-visible')) slot.setAttribute('data-shifting', '');
-    slot.style.setProperty('--stack-offset', -reservedHeight + 'px');
+export function startDemo(root, onReady = () => {}) {
+  const stacks = [...root.querySelectorAll('.notifications')];
+  for (const stack of stacks) {
+    const platform = stack.closest('.ios') ? 'ios' : 'android';
+    stack.append(...notifications.map(message => notificationCard(message, platform)));
   }
-  slots[index].setAttribute('data-visible', '');
-}
 
-const replay = document.querySelector('#replay');
-const toggle = document.querySelector('#toggle');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let playing = false;
-let spin;
+  const stage = root.querySelector('.stage');
+  function fitArtboard() {
+    const desktop = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1200);
+    const mobile = Math.min(1, (root.clientWidth - 32) / 450);
+    root.style.setProperty('--stage-scale', desktop);
+    root.style.setProperty('--mobile-scale', mobile);
+  }
+  fitArtboard();
+  const resize = new ResizeObserver(fitArtboard);
+  resize.observe(stage);
 
-function setPlaying(next) {
-  playing = next;
-  toggle.querySelector('morph-icon').setAttribute('name', next ? 'pause' : 'play');
-  toggle.setAttribute('aria-label', next ? 'Пауза' : 'Воспроизвести');
-}
+  function insertAtTop(stack, index) {
+    const slots = [...stack.children];
+    const gap = parseFloat(getComputedStyle(stack).rowGap);
+    const reservedHeight = slots.slice(0, index).reduce((height, slot) =>
+      height + parseFloat(getComputedStyle(slot).height) + gap, 0);
 
-const artboard = document.querySelector('.artboard');
-let arrival = 0;
-let remaining = firstArrival;
-let deadline;
-let timer;
+    for (const slot of slots.slice(index)) {
+      if (slot.hasAttribute('data-visible')) slot.setAttribute('data-shifting', '');
+      slot.style.setProperty('--stack-offset', -reservedHeight + 'px');
+    }
+    slots[index].setAttribute('data-visible', '');
+  }
 
-function playNextArrival() {
-  deadline = performance.now() + remaining;
-  timer = setTimeout(() => {
-    timer = undefined;
-    const index = notifications.length - 1 - arrival;
-    for (const stack of stacks) insertAtTop(stack, index);
-    arrival += 1;
+  const replay = root.querySelector('#replay');
+  const toggle = root.querySelector('#toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = false;
+  let spin;
 
-    if (arrival < notifications.length) {
-      remaining = arrivalInterval;
-      playNextArrival();
+  function setPlaying(next) {
+    playing = next;
+    toggle.querySelector('morph-icon').setAttribute('name', next ? 'pause' : 'play');
+    toggle.setAttribute('aria-label', next ? 'Пауза' : 'Воспроизвести');
+  }
+
+  const artboard = root.querySelector('.artboard');
+  let arrival = 0;
+  let remaining = firstArrival;
+  let deadline;
+  let timer;
+
+  function playNextArrival() {
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      timer = undefined;
+      const index = notifications.length - 1 - arrival;
+      for (const stack of stacks) insertAtTop(stack, index);
+      arrival += 1;
+
+      if (arrival < notifications.length) {
+        remaining = arrivalInterval;
+        playNextArrival();
+        return;
+      }
+      const animations = artboard.getAnimations({subtree: true});
+      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        if (arrival === notifications.length) setPlaying(false);
+      });
+    }, remaining);
+  }
+
+  function restart() {
+    clearTimeout(timer);
+    for (const stack of stacks) {
+      for (const slot of stack.children) {
+        slot.removeAttribute('data-visible');
+        slot.removeAttribute('data-shifting');
+        slot.style.removeProperty('--stack-offset');
+      }
+    }
+    arrival = 0;
+    remaining = firstArrival;
+    setPlaying(true);
+    playNextArrival();
+  }
+
+  function togglePlayback() {
+    const animations = artboard.getAnimations({subtree: true});
+    if (playing) {
+      if (timer !== undefined) {
+        remaining = Math.max(0, deadline - performance.now());
+        clearTimeout(timer);
+        timer = undefined;
+      }
+      for (const animation of animations) {
+        if (animation.playState === 'running') animation.pause();
+      }
+      setPlaying(false);
       return;
     }
-    const animations = artboard.getAnimations({subtree: true});
-    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      if (arrival === notifications.length) setPlaying(false);
-    });
-  }, remaining);
-}
 
-function restart() {
-  clearTimeout(timer);
-  for (const stack of stacks) {
-    for (const slot of stack.children) {
-      slot.removeAttribute('data-visible');
-      slot.removeAttribute('data-shifting');
-      slot.style.removeProperty('--stack-offset');
+    const paused = animations.filter(animation => animation.playState === 'paused');
+    if (arrival === notifications.length && paused.length === 0) {
+      restart();
+      return;
     }
-  }
-  arrival = 0;
-  remaining = firstArrival;
-  setPlaying(true);
-  playNextArrival();
-}
-
-function togglePlayback() {
-  const animations = artboard.getAnimations({subtree: true});
-  if (playing) {
-    if (timer !== undefined) {
-      remaining = Math.max(0, deadline - performance.now());
-      clearTimeout(timer);
-      timer = undefined;
-    }
-    for (const animation of animations) {
-      if (animation.playState === 'running') animation.pause();
-    }
-    setPlaying(false);
-    return;
+    for (const animation of paused) animation.play();
+    setPlaying(true);
+    if (arrival < notifications.length) playNextArrival();
   }
 
-  const paused = animations.filter(animation => animation.playState === 'paused');
-  if (arrival === notifications.length && paused.length === 0) {
+  toggle.addEventListener('click', togglePlayback);
+  replay.addEventListener('click', () => {
     restart();
-    return;
-  }
-  for (const animation of paused) animation.play();
-  setPlaying(true);
-  if (arrival < notifications.length) playNextArrival();
+    if (reducedMotion.matches) return;
+    spin?.cancel();
+    spin = replay.querySelector('svg').animate(
+      [{transform: 'rotate(0deg)'}, {transform: 'rotate(-360deg)'}],
+      {duration: 420, easing: 'cubic-bezier(.2,.65,.25,1)'}
+    );
+  });
+
+  let disposed = false;
+  const images = [...root.querySelectorAll('img')].map(image => image.decode().catch(() => {}));
+  const fonts = ['400 16px "One UI Sans"', '400 100px "Samsung Number Default"']
+    .map(font => document.fonts.load(font).catch(() => {}));
+  Promise.all([...images, ...fonts]).then(() => {
+    if (disposed) return;
+    onReady();
+    replay.disabled = false;
+    toggle.disabled = false;
+    restart();
+  });
+  return () => {
+    disposed = true;
+    clearTimeout(timer);
+    resize.disconnect();
+  };
 }
-
-toggle.addEventListener('click', togglePlayback);
-replay.addEventListener('click', () => {
-  restart();
-  if (reducedMotion.matches) return;
-  spin?.cancel();
-  spin = replay.querySelector('svg').animate(
-    [{transform: 'rotate(0deg)'}, {transform: 'rotate(-360deg)'}],
-    {duration: 420, easing: 'cubic-bezier(.2,.65,.25,1)'}
-  );
-});
-
-Promise.all([document.fonts.ready, ...[...document.images].map(image => image.decode().catch(() => {}))]).then(() => {
-  replay.disabled = false;
-  toggle.disabled = false;
-  restart();
-});

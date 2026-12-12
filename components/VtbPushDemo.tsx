@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 
 export function VtbPushDemo({ title, poster }: { title: string; poster: string }) {
   const container = useRef<HTMLDivElement>(null);
+  const mount = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -20,17 +22,23 @@ export function VtbPushDemo({ title, poster }: { title: string; poster: string }
     return () => observer.disconnect();
   }, []);
 
+  function mountDemo() {
+    const target = mount.current;
+    if (!target || target.firstChild) return;
+    const demo = document.createElement("vtb-push-embed");
+    demo.setAttribute("role", "group");
+    demo.setAttribute("aria-label", title);
+    demo.addEventListener("demo-ready", () => setLoaded(true), { once: true });
+    target.appendChild(demo);
+  }
+
   return (
     <div ref={container} data-vtb-push-demo className="relative aspect-[8/5]">
       <Image src={poster} alt={loaded ? "" : title} fill unoptimized />
       {visible && (
-        <iframe
-          src="/demos/vtb-push-notifications/index.html?embed"
-          title={title}
-          onLoad={() => setLoaded(true)}
-          className={`absolute inset-0 h-full w-full border-0 ${loaded ? "" : "invisible"}`}
-        />
+        <Script type="module" src="/demos/vtb-push-notifications/embed.js" onReady={mountDemo} />
       )}
+      <div ref={mount} className={`absolute inset-0 ${loaded ? "" : "invisible"}`} />
     </div>
   );
 }
