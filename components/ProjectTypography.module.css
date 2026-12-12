@@ -1,3 +1,33 @@
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  container-type: inline-size;
+}
+
+.wideMedia {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .caseGrid {
+    --toc-width: 264px;
+    --column-gap: 48px;
+    grid-template-columns: minmax(var(--toc-width), 1fr) minmax(0, 768px) minmax(0, 1fr);
+    gap: var(--column-gap);
+  }
+
+  .wideMedia {
+    /* Keep equal space for the navigation and gutter on either side of wide media. */
+    --side-space: calc(var(--toc-width) + var(--column-gap));
+    width: clamp(100%, 100cqw - 2 * var(--side-space), 980px);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 /* Case headings share the reading column's left edge at a shorter measure. */
 .croppedRowImage {
   position: relative;

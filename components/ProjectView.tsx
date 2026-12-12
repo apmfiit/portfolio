@@ -85,8 +85,8 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
       <Nav locale={locale} />
       <main className="flex justify-center px-6 pt-6 pb-10">
         <div className="w-full max-w-[1800px]">
-        <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[1fr_minmax(0,768px)_1fr] lg:gap-12">
-        <aside className="lg:col-start-1 lg:row-start-1 lg:justify-self-start lg:self-start lg:sticky lg:top-24 lg:w-[220px]">
+        <div className={styles.caseGrid}>
+        <aside className="lg:col-start-1 lg:row-start-1 lg:justify-self-start lg:self-start lg:sticky lg:top-24 lg:w-full lg:max-w-[var(--toc-width)]">
           <div className="flex flex-col gap-8 text-[15px] uppercase tracking-[-0.02em]">
             <Link
               href={homeHref}
@@ -122,7 +122,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
 
           {p.cover && (
             <FadeIn delay={0.05}>
-              <div className="case-media mx-auto mt-10 w-full 2xl:relative 2xl:left-1/2 2xl:w-[980px] 2xl:max-w-[calc(100vw-3rem)] 2xl:-translate-x-1/2">
+              <div className={`case-media mt-10 ${styles.wideMedia}`}>
                 <ZoomableImage
                   src={p.cover}
                   alt={p.headline[locale]}
@@ -317,16 +317,13 @@ function CaseFigure({
   const isPhone = !isGif && ratio < 0.62;
   const isPickup = src === "/images/cases/ykt-pickup/img-2.png";
   const isResearchPhoto = src === "/images/cases/ykt-jobs/img-1.png";
-  // Apple-style sizing: wide shots (incl. tall desktop captures) break out past
-  // the text column to ~980px on large screens (≥2xl, where the breakout clears
-  // the left TOC); mobile/phone shots cap at 420px; the small cat gif stays tiny.
   const wrap = isGif
     ? "mx-auto max-w-[160px]"
     : width === "text"
       ? "mx-auto w-full max-w-[644px]"
       : isPhone
         ? "mx-auto w-full max-w-[420px]"
-        : "mx-auto w-full 2xl:relative 2xl:left-1/2 2xl:w-[980px] 2xl:max-w-[calc(100vw-3rem)] 2xl:-translate-x-1/2";
+        : styles.wideMedia;
   return (
     <figure className="mt-7 flex flex-col gap-2">
       <div
@@ -386,7 +383,7 @@ function CaseRow({
     ? Math.max(...srcs.map((src) => imageMeta[src].w / imageMeta[src].h))
     : undefined;
   return (
-    <figure className="mx-auto mt-7 flex w-full flex-col gap-2 2xl:relative 2xl:left-1/2 2xl:w-[980px] 2xl:max-w-[calc(100vw-3rem)] 2xl:-translate-x-1/2">
+    <figure className={`mt-7 flex flex-col gap-2 ${styles.wideMedia}`}>
       <div className="flex items-start gap-3">
         {srcs.map((src, i) => {
           const m = imageMeta[src];

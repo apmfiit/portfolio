@@ -46,7 +46,7 @@ export function TableOfContents({
               )}
               <a
                 href={`#${s.id}`}
-                className="group relative flex h-px items-center gap-[10px] before:absolute before:inset-x-0 before:-inset-y-3.5 before:content-['']"
+                className="group relative flex items-center gap-[10px] before:absolute before:inset-x-0 before:-inset-y-3.5 before:content-['']"
               >
                 <span
                   className={`h-px shrink-0 transition-[width,background-color] duration-[250ms] ease-out ${
@@ -55,7 +55,7 @@ export function TableOfContents({
                   aria-hidden
                 />
                 <span
-                  className={`select-none whitespace-nowrap font-[450] text-[13px] transition-colors duration-[250ms] ease-out ${
+                  className={`min-w-0 -my-2 select-none leading-[17px] [overflow-wrap:anywhere] font-[450] text-[13px] transition-colors duration-[250ms] ease-out ${
                     isActive ? "text-foreground" : "text-muted group-hover:text-foreground"
                   }`}
                 >
