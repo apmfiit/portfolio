@@ -98,8 +98,8 @@
 .playback-controls button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -109,7 +109,7 @@
   cursor: pointer;
   pointer-events: auto;
 }
-.playback-controls svg { width: 16px; height: 16px; grid-area: 1 / 1 }
+.playback-controls svg { width: 13px; height: 13px; grid-area: 1 / 1 }
 .playback-controls morph-icon { display: grid; place-items: center }
 .playback-controls button:focus-visible { outline: 2px solid #1d72ff; outline-offset: 3px }
 @media (max-width: 600px) {
