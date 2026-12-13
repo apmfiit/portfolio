@@ -17,7 +17,8 @@ const notifications = [
     merchant: 'merchant-salary-static.png',
   },
 ];
-const firstArrival = 850;
+const initialDelay = 600;
+const repeatDelay = 850;
 const arrivalInterval = 1450;
 const fullStackDuration = 3000;
 
@@ -110,7 +111,7 @@ export function startDemo(root, onReady = () => {}) {
 
   const artboard = root.querySelector('.artboard');
   let arrival = 0;
-  let remaining = firstArrival;
+  let remaining;
   let deadline;
   let timer;
 
@@ -136,7 +137,7 @@ export function startDemo(root, onReady = () => {}) {
     }, remaining);
   }
 
-  function restart() {
+  function restart(delay = repeatDelay) {
     clearTimeout(timer);
     for (const stack of stacks) {
       for (const slot of stack.children) {
@@ -146,7 +147,7 @@ export function startDemo(root, onReady = () => {}) {
       }
     }
     arrival = 0;
-    remaining = firstArrival;
+    remaining = delay;
     setPlaying(true);
     playNextArrival();
   }
@@ -196,7 +197,7 @@ export function startDemo(root, onReady = () => {}) {
     onReady();
     replay.disabled = false;
     toggle.disabled = false;
-    restart();
+    restart(initialDelay);
   });
   return () => {
     disposed = true;
