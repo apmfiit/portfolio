@@ -15,8 +15,7 @@ const plus = shape(segment(2,7,12,7), segment(7,2,7,12));
 // Tangent endpoints and circular corner offsets from Lucide Play 1.90.0 (24-unit viewBox).
 const lucideUnit = 14 / 24;
 const playSide = (...coords) => segment(...coords.map(value => value * lucideUnit));
-const playCorners = ['M0 0a2 2 0 0 1 3.008-1.728', 'M0 0a2 2 0 0 1 -3.008-1.728', 'M0 0a2 2 0 0 1 .003 3.458'];
-let instanceId = 0;
+const playPath = 'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z';
 
 const icons = {
   menu: shape(segment(2,3,12,3), segment(2,7,12,7), segment(2,11,12,11)),
@@ -45,7 +44,7 @@ export class MorphIcon extends HTMLElement {
   static observedAttributes = ['name'];
   #group = document.createElementNS(ns,'g');
   #nodes = Array.from({length:3}, () => document.createElementNS(ns,'line'));
-  #markers = [];
+  #play = document.createElementNS(ns,'path');
   #roundness = 0;
   #lines;
   #angle = 0;
@@ -56,21 +55,11 @@ export class MorphIcon extends HTMLElement {
     if (!this.#group.parentNode) {
       const svg = document.createElementNS(ns,'svg');
       for (const [name,value] of Object.entries({viewBox:'0 0 14 14', width:'1em', height:'1em', fill:'none', stroke:'currentColor', 'stroke-width':1.5, 'stroke-linecap':'round', 'aria-hidden':'true'})) svg.setAttribute(name,value);
-      const defs = document.createElementNS(ns,'defs');
-      const id = ++instanceId;
-      this.#markers = playCorners.map((d,i) => {
-        const marker = document.createElementNS(ns,'marker');
-        marker.id = `morph-play-${id}-${i}`;
-        marker.setAttribute('markerUnits','userSpaceOnUse');
-        marker.setAttribute('viewBox','-5 -5 10 10');
-        const arc = document.createElementNS(ns,'path');
-        arc.setAttribute('d',d);
-        arc.setAttribute('stroke-width','2');
-        marker.append(arc);
-        defs.append(marker);
-        return marker;
-      });
-      svg.append(defs);
+      this.#play.setAttribute('d', playPath);
+      this.#play.setAttribute('transform', 'scale(' + lucideUnit + ')');
+      this.#play.setAttribute('stroke-width', '2');
+      this.#play.setAttribute('stroke-linejoin', 'round');
+      svg.append(this.#play);
       this.#group.append(...this.#nodes);
       svg.append(this.#group);
       this.append(svg);
@@ -89,17 +78,10 @@ export class MorphIcon extends HTMLElement {
     this.#lines = lines;
     this.#angle = angle;
     this.#group.setAttribute('transform', `rotate(${angle} 7 7)`);
+    const blend = Math.max(0, (roundness - 0.75) * 4);
+    this.#play.setAttribute('opacity', blend);
+    this.#group.setAttribute('opacity', 1 - blend);
     this.#nodes.forEach((node,i) => {
-      const marker = this.#markers[i];
-      if (roundness > 0) {
-        const size = 10 * lucideUnit * roundness;
-        marker.setAttribute('markerWidth',size);
-        marker.setAttribute('markerHeight',size);
-        marker.setAttribute('orient',-angle);
-        node.setAttribute('marker-end',`url(#${marker.id})`);
-      } else {
-        node.removeAttribute('marker-end');
-      }
       ['x1','y1','x2','y2','opacity'].forEach((key,j) => node.setAttribute(key,lines[i][j]));
     });
   }

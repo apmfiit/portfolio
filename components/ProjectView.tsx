@@ -221,10 +221,12 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                       ) : null,
                     )}
                     {s.blocks?.map((block, index) => (
-                      <section key={index} className="mt-12 flex flex-col gap-4">
-                        <h2 className="section-title mx-auto w-full max-w-[644px] text-balance">
-                          {typo(block.heading[locale])}
-                        </h2>
+                      <div key={index} className={block.heading ? "mt-12 flex flex-col gap-4" : "contents"}>
+                        {block.heading && (
+                          <h2 className="section-title mx-auto w-full max-w-[644px] text-balance">
+                            {typo(block.heading[locale])}
+                          </h2>
+                        )}
                         {block.body?.[locale]?.map((para, i) => (
                           <p key={i} className="reading-copy mx-auto w-full max-w-[644px]">
                             {renderPara(para)}
@@ -233,14 +235,14 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                         {block.images?.map((im, i) =>
                           im.row?.length ? (
                             <CaseRow key={i} srcs={im.row} caption={im.caption?.[locale]}
-                              alt={block.heading[locale]} closeLabel={closeLabel} />
+                              alt={block.heading?.[locale] ?? s.heading?.[locale] ?? s.eyebrow[locale]} closeLabel={closeLabel} />
                           ) : im.src ? (
                             <CaseFigure key={i} src={im.src}
-                              alt={im.caption?.[locale] ?? block.heading[locale]}
+                              alt={im.caption?.[locale] ?? block.heading?.[locale] ?? s.heading?.[locale] ?? s.eyebrow[locale]}
                               caption={im.caption?.[locale]} width={im.width} closeLabel={closeLabel} />
                           ) : null,
                         )}
-                      </section>
+                      </div>
                     ))}
                   </section>
                 </FadeIn>

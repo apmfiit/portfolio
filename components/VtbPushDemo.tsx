@@ -36,7 +36,7 @@ export function VtbPushDemo({ title, poster }: { title: string; poster: string }
     <div ref={container} data-vtb-push-demo className="relative aspect-[8/5]">
       <Image src={poster} alt={loaded ? "" : title} fill unoptimized />
       {visible && (
-        <Script type="module" src="/demos/vtb-push-notifications/embed.js" onReady={mountDemo} />
+        <Script type="module" src="/demos/vtb-push-notifications/embed.js?v=2" onReady={mountDemo} />
       )}
       <div ref={mount} className={`absolute inset-0 ${loaded ? "" : "invisible"}`} />
     </div>

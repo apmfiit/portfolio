@@ -44,7 +44,7 @@ export type ProjectSection = {
   images?: SectionImage[];
   // Additional narrative blocks under the same table-of-contents entry.
   blocks?: {
-    heading: LocalizedString;
+    heading?: LocalizedString;
     body?: LocalizedList;
     images?: SectionImage[];
   }[];

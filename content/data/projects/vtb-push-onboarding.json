@@ -88,7 +88,7 @@
       },
       "images": [
         {
-          "src": "/images/vtb-push-case-image-notifications.png"
+          "src": "/images/cases/vtb-push-onboarding/img-2.png"
         }
       ]
     },
@@ -122,7 +122,7 @@
       },
       "images": [
         {
-          "src": "/images/cases/vtb-push-onboarding/img-2.png"
+          "src": "/images/vtb-push-case-image-notifications.png"
         }
       ]
     },
@@ -140,25 +140,43 @@
         "ru": [
           "Сел и разобрал все клиентские пути. У пользователя есть четыре стартовых состояния по подключению пушей. Прошёл сценарии перехода между этими состояниями — и нашёл то самое узкое место.",
           "Самый длинный путь выглядел так: 1) когда-то клиент дал разрешение на пуши при онбординге; 2) подключил их в банке через внутренний тогл; 3) потом отключил пуши в системных настройках телефона (вручную или случайно); 4) через какое-то время хочет вернуть пуши обратно.",
-          "В этом сценарии подключение занимало 7 шагов. Семь!",
-          "Дальше я пошёл смотреть, как сделано у других. Посмотрел соседние банки, да и в целом бест-практис. Наблюдение оказалось простым: чем меньше тоглов и чем теснее они связаны с системой, тем понятнее пользователю. Наша двухуровневая система выглядела как рудимент. Её можно было сильно упростить."
+          "В этом сценарии подключение занимало 7 шагов. Семь!"
         ],
         "en": [
           "I mapped every client path. A user has four starting states with respect to pushes, and I walked through every transition between them — that's where I found the bottleneck.",
           "The longest path looked like this: 1) once at onboarding the client granted push permission; 2) enabled it in the bank via the internal toggle; 3) later turned pushes off in the OS settings (intentionally or by accident); 4) at some point wants pushes back on.",
-          "In that scenario enabling took 7 steps. Seven.",
-          "Then I looked at how others solved it — neighboring banks and broader best practice. The observation was simple: the fewer toggles you have, and the tighter they sit with the OS, the clearer it is for the user. Our two-level system felt like a rudiment that could be cut down a lot."
+          "In that scenario enabling took 7 steps. Seven."
         ]
       },
       "images": [
         {
           "src": "/images/cases/vtb-push-onboarding/previous-toggle-flow.png"
+        }
+      ],
+      "blocks": [
+        {
+          "body": {
+            "ru": [
+              "Дальше я пошёл смотреть, как сделано у других. Посмотрел соседние банки, да и в целом бест-практис."
+            ],
+            "en": [
+              "Then I looked at how others solved it — neighboring banks and broader best practice."
+            ]
+          },
+          "images": [
+            {
+              "src": "/images/cases/vtb-push-onboarding/img-3.png"
+            }
+          ]
         },
         {
-          "src": "/images/cases/vtb-push-onboarding/img-3.png",
-          "caption": {
-            "ru": "Наблюдение оказалось простым: чем меньше тоглов и чем теснее они связаны с системой, тем понятнее пользователю",
-            "en": "Observation was simple — fewer toggles, tighter tied to OS, clearer for users."
+          "body": {
+            "ru": [
+              "Наблюдение оказалось простым: чем меньше тоглов и чем теснее они связаны с системой, тем понятнее пользователю. Наша двухуровневая система выглядела как рудимент. Её можно было сильно упростить."
+            ],
+            "en": [
+              "The observation was simple: the fewer toggles you have, and the tighter they sit with the OS, the clearer it is for the user. Our two-level system felt like a rudiment that could be cut down a lot."
+            ]
           }
         }
       ]

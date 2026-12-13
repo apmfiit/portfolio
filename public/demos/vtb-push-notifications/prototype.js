@@ -1,4 +1,4 @@
-import "./morph-icon.js";
+import "./morph-icon.js?v=2";
 
 const notifications = [
   {
@@ -19,6 +19,7 @@ const notifications = [
 ];
 const firstArrival = 850;
 const arrivalInterval = 1450;
+const fullStackDuration = 3000;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -117,19 +118,21 @@ export function startDemo(root, onReady = () => {}) {
     deadline = performance.now() + remaining;
     timer = setTimeout(() => {
       timer = undefined;
+      if (arrival === notifications.length) {
+        restart();
+        return;
+      }
       const index = notifications.length - 1 - arrival;
       for (const stack of stacks) insertAtTop(stack, index);
       arrival += 1;
 
-      if (arrival < notifications.length) {
-        remaining = arrivalInterval;
-        playNextArrival();
+      if (arrival === notifications.length && reducedMotion.matches) {
+        remaining = 0;
+        setPlaying(false);
         return;
       }
-      const animations = artboard.getAnimations({subtree: true});
-      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-        if (arrival === notifications.length) setPlaying(false);
-      });
+      remaining = arrival === notifications.length ? fullStackDuration : arrivalInterval;
+      playNextArrival();
     }, remaining);
   }
 
@@ -164,13 +167,13 @@ export function startDemo(root, onReady = () => {}) {
     }
 
     const paused = animations.filter(animation => animation.playState === 'paused');
-    if (arrival === notifications.length && paused.length === 0) {
+    if (arrival === notifications.length && remaining === 0) {
       restart();
       return;
     }
     for (const animation of paused) animation.play();
     setPlaying(true);
-    if (arrival < notifications.length) playNextArrival();
+    playNextArrival();
   }
 
   toggle.addEventListener('click', togglePlayback);

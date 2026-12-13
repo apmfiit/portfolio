@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
   <script type="module">
-    import { startDemo } from "./prototype.js";
+    import { startDemo } from "./prototype.js?v=2";
     const demo = document.querySelector(".push-demo");
     if (new URLSearchParams(location.search).has("embed")) demo.dataset.embed = "";
     startDemo(demo);

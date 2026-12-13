@@ -1,4 +1,4 @@
-import { startDemo } from './prototype.js';
+import { startDemo } from './prototype.js?v=2';
 
 const asset = path => new URL(path, import.meta.url).href;
 
