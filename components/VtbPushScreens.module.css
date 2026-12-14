@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Omega Push";
+  font-weight: 400;
+  src: url("/images/cases/vtb-push-onboarding/web/OmegaUI-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Omega Push";
+  font-weight: 500;
+  src: url("/images/cases/vtb-push-onboarding/web/OmegaUI-Medium.woff2") format("woff2");
+  font-display: swap;
+}
+
+.screen {
+  --surface: #fff;
+  --backdrop: #f4f5f6;
+  --ink: #22252b;
+  --secondary: rgb(34 37 43 / 70%);
+  --brand: #1d72ff;
+  --tile-fill: rgb(34 37 43 / 8%);
+  --card-radius: 32px;
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  background: var(--backdrop);
+  font: 400 16px / 20px "Omega Push", sans-serif;
+  font-synthesis: none;
+  font-feature-settings: normal;
+  text-rendering: geometricPrecision;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  overflow: hidden;
+}
+
+.header, .navTitle, .bottomCard, .methodsCard, .rowPress, .appSwitch,
+.androidThumb, .androidTrack, .permissionCard, .sheet, .sheetHandle, .confirm,
+.homeBar, .guide, .dot, .steps { position: absolute; }
+
+.header { inset: 0 0 auto; height: 112px; border-radius: 0 0 var(--card-radius) var(--card-radius); background: var(--surface); }
+.navTitle { top: 72px; left: 56px; width: 248px; text-align: center; font-weight: 500; }
+.bottomCard { inset: auto 0 0; border-radius: var(--card-radius) var(--card-radius) 0 0; background: var(--surface); }
+.methodsCard { left: 0; right: 0; top: 120px; background: var(--surface); border-radius: var(--card-radius); }
+.rowPress { inset: 208px 0 auto; height: 72px; opacity: 0; background: rgb(29 114 255 / 16%); }
+.tile { border-radius: 12px; background: var(--tile-fill); }
+.body, .link { font-size: 16px; line-height: 20px; }
+.link { color: var(--brand); }
+.subtitle { font-size: 12px; line-height: 16px; color: var(--secondary); }
+.heading { font-size: 21px; line-height: 28px; font-weight: 500; transform: translateY(1px); }
+.navTitle, .body, .link, .methodsCard ~ .heading, .bottomCard > .heading {
+  scale: 1 1.03;
+  transform-origin: center;
+}
+.roomy { font-size: 16px; line-height: 24px; }
+.appSwitch { left: 304px; top: 90px; width: 36px; height: 20px; border-radius: 10px; background: var(--brand); }
+.appSwitch::after { content: ""; position: absolute; inset: 2px 2px 2px auto; width: 16px; border-radius: 50%; background: var(--surface); }
+.dot { left: 84px; top: 336px; width: 8px; height: 8px; border-radius: 50%; background: #2ba300; }
+.dot > i { position: absolute; left: 50%; top: 50%; margin: -16px; width: 32px; height: 32px; border-radius: 50%; background: #27b51b; opacity: 0; }
+.android { background: #f1f1f3; }
+.permissionCard { left: 10px; top: 185px; width: 340px; height: 64px; border-radius: 28px; background: #fcfcff; }
+.androidTrack { left: 290px; top: 206px; width: 40px; height: 22px; background: #9a999e; border-radius: 11px; }
+.androidThumb { left: 292.5px; top: 208.5px; width: 17px; height: 17px; border-radius: 50%; background: white; }
+.sheetLayer { background: transparent; }
+.sheet { bottom: 0; left: 0; right: 0; height: 576px; border-radius: var(--card-radius) var(--card-radius) 0 0; background: var(--surface); }
+.sheetHandle { left: 155px; top: -12px; width: 50px; height: 4px; background: rgb(255 255 255 / 24%); border-radius: 2px; }
+.guide { left: 20px; top: 104px; width: 320px; height: 160px; max-width: none; border-radius: 16px; }
+.steps { left: 20px; top: 280px; width: 320px; padding: 0; margin: 0; list-style: none; }
+.steps li { position: relative; padding-left: 28px; height: 56px; font: inherit; }
+.steps li span { position: absolute; left: 0; top: 0; width: 18px; color: var(--secondary); text-align: right; }
+.confirm { left: 20px; top: 472px; width: 320px; height: 52px; display: grid; place-items: center; font-weight: 500; color: var(--brand); border-radius: 16px; background: rgb(29 114 255 / 8%); }
+.homeBar { left: 132px; bottom: 16px; width: 96px; height: 4px; border-radius: 2px; background: var(--secondary); }

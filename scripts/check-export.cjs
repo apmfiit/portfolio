@@ -23,6 +23,7 @@ for (const locale of ["ru", "en"]) {
 for (const prefix of ["", "/en"]) {
   const html = fs.readFileSync(path.join(root, "out", prefix, "work/vtb-push-onboarding/index.html"), "utf8");
   assert.ok(html.includes('data-vtb-push-demo="true"'), "VTB case must include the push notification demo");
+  assert.equal(html.split('data-push-cover="web"').length - 1, 2, "VTB hero and release must both show the animated cover");
   assert.ok(html.includes('data-vtb-ecosystem="live"'), "VTB case must include its live ecosystem diagram");
   assert.ok(!/<img[^>]+src="\/images\/cases\/vtb-push-onboarding\/img-2\.png"/.test(html), "Static ecosystem image must be replaced");
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Locale, Project } from "@/content";
 import { blur } from "@/content/blur";
 import { typo } from "@/lib/typo";
+import { VtbPushCover } from "./VtbPushCover";
 
 export function ProjectCard({
   project,
@@ -17,6 +18,9 @@ export function ProjectCard({
     <Link href={href} className="group flex flex-col gap-2">
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[color:var(--image-edge)]">
         {project.cover && (
+          project.slug === "vtb-push-onboarding" ? (
+            <VtbPushCover label={project.headline[locale]} />
+          ) :
           <Image
             src={project.cover}
             alt={project.headline[locale]}

@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1200" viewBox="0 0 1920 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="vtb-push-case-cover" clip-path="url(#clip0_0_14)">
+<rect width="1920" height="1200" fill="#DDE5F3"/>
+<g id="Ellipse 2" filter="url(#filter0_f_0_14)">
+<path d="M548.5 902C-1335.5 789 339.325 570.902 367.018 385.722C-189.223 -358.264 664.226 123.206 968.997 212.988C1273.77 302.77 1498.38 525.67 1470.69 710.85C1443 896.031 853.271 991.782 548.5 902Z" fill="#F4F9F8" fill-opacity="0.76"/>
+</g>
+<g id="Ellipse 1" filter="url(#filter1_f_0_14)">
+<ellipse cx="-118.5" cy="975.5" rx="350.5" ry="509.5" fill="#D6C2FE" fill-opacity="0.86"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_14" x="-497.044" y="-174.6" width="2121.64" height="1262.29" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="75.8" result="effect1_foregroundBlur_0_14"/>
+</filter>
+<filter id="filter1_f_0_14" x="-770.4" y="164.6" width="1303.8" height="1621.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150.7" result="effect1_foregroundBlur_0_14"/>
+</filter>
+<clipPath id="clip0_0_14">
+<rect width="1920" height="1200" fill="white"/>
+</clipPath>
+</defs>
+</svg>

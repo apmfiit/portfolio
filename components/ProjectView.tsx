@@ -12,6 +12,7 @@ import { TableOfContents } from "./TableOfContents";
 import { ZoomableImage } from "./ZoomableImage";
 import { VtbPushDemo } from "./VtbPushDemo";
 import { VtbEcosystem } from "./VtbEcosystem";
+import { VtbPushCover } from "./VtbPushCover";
 import styles from "./ProjectTypography.module.css";
 import { NotificationPipeline } from "./NotificationPipeline";
 
@@ -123,6 +124,9 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
           {p.cover && (
             <FadeIn delay={0.05}>
               <div className={`case-media mt-10 ${styles.wideMedia}`}>
+                {p.slug === "vtb-push-onboarding" ? (
+                  <VtbPushCover label={p.headline[locale]} priority />
+                ) : (
                 <ZoomableImage
                   src={p.cover}
                   alt={p.headline[locale]}
@@ -133,6 +137,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                   blurDataURL={blur[p.cover]}
                   closeLabel={closeLabel}
                 />
+                )}
               </div>
             </FadeIn>
           )}
@@ -340,6 +345,8 @@ function CaseFigure({
       >
         {isEcosystem ? (
           <VtbEcosystem />
+        ) : src === "/images/cases/vtb-push-onboarding/img-1.png" ? (
+          <VtbPushCover label={alt} />
         ) : isPushDemo ? (
           <VtbPushDemo title={alt} poster={src} />
         ) : isGif ? (
