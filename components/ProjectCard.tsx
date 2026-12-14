@@ -21,7 +21,7 @@ export function ProjectCard({
             src={project.cover}
             alt={project.headline[locale]}
             fill
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1025px) 50vw, 100vw"
             placeholder={blur[project.cover] ? "blur" : "empty"}
             blurDataURL={blur[project.cover]}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
