@@ -35,15 +35,20 @@ export function createTimeline(root: HTMLElement) {
   navigation("methods", 360, 0);
   track("edge", "opacity", [[1.42, 0], [1.46, 1], [14.68, 1], [14.77, 0]]);
   track("dim", "opacity", [[1.42, 0, glide], [1.82, 1], [14.35, 1, standard], [14.77, 0]]);
-  track("menu row-press", "opacity", [[1.18, 0], [1.31, 1], [1.82, 1], [1.9, 0]]);
-
-  function press(layer: string, index: number, base: string, pressed: string, property = "color") {
+  // Showtime's squeeze is the first visible contact frame, including on high-refresh screens.
+  const frame = 1 / 60;
+  function press(layer: string, index: number, property: string, base: string | number,
+    contact: string | number, pressed: string | number, hold = 9 * frame) {
     const t = taps[index][0];
-    track(layer, property, [[t - .05, base], [t, pressed], [t + .15, pressed], [t + 13/60, base]]);
+    track(layer, property, [
+      [t - frame, base, "step-end"], [t, contact], [t + frame, pressed],
+      [t + hold, pressed], [t + hold + 4 * frame, base],
+    ]);
   }
-  press("off link", 1, "#1d72ff", "#0456d3");
-  press("on link", 4, "#1d72ff", "#0456d3");
-  press("confirm", 5, "rgba(29,114,255,.08)", "rgba(29,114,255,.16)", "backgroundColor");
+  press("menu row-press", 0, "opacity", 0, .5, 1, 1.82 - taps[0][0]);
+  press("off link", 1, "color", "#1d72ff", "#1164e9", "#0456d3");
+  press("on link", 4, "color", "#1d72ff", "#1164e9", "#0456d3");
+  press("confirm", 5, "backgroundColor", "rgba(29,114,255,.08)", "rgba(29,114,255,.12)", "rgba(29,114,255,.16)");
 
   // Switch the app state under the opaque Android screen.
   track("transition", "opacity", [[3.46, 0], [3.61, 1], [6.54, 1], [6.75, 0]]);
@@ -51,9 +56,10 @@ export function createTimeline(root: HTMLElement) {
   track("android", "transform", [[6.39, "scale(1)"], [6.75, "scale(.962)"]]);
   track("off", "opacity", [[4, 1], [4.1, 0]]);
   track("on", "opacity", [[4, 0], [4.1, 1]]);
-  track("track", "backgroundColor", [[4.98, "#9a999e", settle], [5.275, "#0381fe"]]);
-  track("thumb", "transform", [[4.98, "translateX(0px)", settle], [5.275, "translateX(18px)"]]);
-  track("hint", "opacity", [[4.99, 1], [5.19, 0]]);
+  const toggle = taps[2][0];
+  track("track", "backgroundColor", [[toggle - frame, "#9a999e", "step-end"], [toggle, "#8195ae", settle], [toggle + 17 * frame, "#0381fe"]]);
+  track("thumb", "transform", [[toggle - frame, "translateX(0px)", "step-end"], [toggle, "translateX(3px)", settle], [toggle + 17 * frame, "translateX(18px)"]]);
+  track("hint", "opacity", [[toggle, 1], [toggle + .2, 0]]);
 
   function ring(state: string, start: number, length: number, swing: number[][], travel: number[][]) {
     const ease = state === "off" ? "ease-out" : "ease-in-out";
