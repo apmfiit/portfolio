@@ -1,3 +1,4 @@
+import { CoverFrame } from "./CoverFrame";
 import Image from "next/image";
 import Link from "next/link";
 import { Locale, Project } from "@/content";
@@ -16,7 +17,7 @@ export function ProjectCard({
 }) {
   return (
     <Link href={href} className="group flex flex-col gap-2">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[color:var(--image-edge)]">
+      <CoverFrame>
         {project.cover && (
           project.slug === "vtb-push-onboarding" ? (
             <VtbPushCover label={project.headline[locale]} />
@@ -31,7 +32,7 @@ export function ProjectCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         )}
-      </div>
+      </CoverFrame>
       <div className="flex flex-col gap-1">
         <h3 className="text-[20px] leading-7 font-medium tracking-[-0.0125em] text-pretty text-foreground">
           {typo(project.headline[locale])}
