@@ -4,8 +4,8 @@
   "year": "2025",
   "cover": "/images/ykt-jobs.png",
   "status": {
-    "ru": "На проде",
-    "en": "Shipped"
+    "ru": "Запуск",
+    "en": "Launched"
   },
   "headline": {
     "ru": "Редизайн сервиса по поиску работы и персонала",
@@ -21,8 +21,8 @@
       "en": "Lead Designer, feature lead"
     },
     "timeline": {
-      "ru": "Q3 2023 - Q1 2024",
-      "en": "Q3 2023 - Q1 2024"
+      "ru": "Дизайн — III кв. 2023 – I кв. 2024. Запуск — 2025",
+      "en": "Design: Q3 2023 – Q1 2024. Launch: 2025"
     },
     "team": {
       "ru": [

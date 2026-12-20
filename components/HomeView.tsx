@@ -115,7 +115,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                         <span className="font-medium">{e.company}</span>
                       )}
                     </span>
-                    <span className="hidden whitespace-nowrap text-muted xl:block">
+                    <span className="hidden text-muted xl:block">
                       {e.role[locale]}
                     </span>
                   </li>

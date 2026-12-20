@@ -14,8 +14,8 @@ import { PinIcon } from "./PinIcon";
 import { UkFlag } from "./UkFlag";
 import { Footer } from "./Footer";
 
-// Designing since May 2021 — count only full years.
-const DESIGN_START = { year: 2021, month: 4 }; // month is 0-indexed (4 = May)
+// Designing since August 2020 — count only full years.
+const DESIGN_START = { year: 2020, month: 7 }; // August, zero-based
 
 function fullYearsSince(start: { year: number; month: number }): number {
   const now = new Date();
@@ -138,8 +138,8 @@ export function AboutView({ locale }: { locale: Locale }) {
 
   const years = fullYearsSince(DESIGN_START);
   const expLabel = isEn
-    ? `${years} ${years === 1 ? "year" : "years"} of experience`
-    : `${years} ${ruYears(years)} опыта`;
+    ? `${years}+ ${years === 1 ? "year" : "years"} of experience`
+    : `${years}+ ${ruYears(years)} опыта`;
   const city = isEn ? "Moscow" : "Москва";
 
   return (

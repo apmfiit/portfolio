@@ -12,8 +12,8 @@
     "en": "Pickup for a food & goods ordering service"
   },
   "blurb": {
-    "ru": "Запустил новую фичу самовывоза в EdaYkt — за первый месяц после релиза фича принесла дополнительные 5% заказов",
-    "en": "Launched a new pickup feature in EdaYkt, generating an additional 5% of total orders within the first month after release"
+    "ru": "Запустил самовывоз в EdaYkt. В первый месяц на него пришлось около 5% всех заказов",
+    "en": "Launched pickup in EdaYkt. It accounted for about 5% of all orders in the first month."
   },
   "meta": {
     "role": {
@@ -135,8 +135,8 @@
         "en": "Results"
       },
       "heading": {
-        "ru": "В первый месяц после релиза самовывоз составил около 5% от всех заказов, став новым устойчивым способом получения заказов в продукте",
-        "en": "In the first month after launch, self-pickup accounted for about 5% of all orders, becoming a new stable order fulfillment method within the product"
+        "ru": "В первый месяц после запуска клиенты выбрали самовывоз примерно в 5% заказов",
+        "en": "Customers chose pickup for about 5% of orders in the first month."
       },
       "body": {
         "ru": [
@@ -144,7 +144,7 @@
           "После хороших цифр занялись раскаткой на веб."
         ],
         "en": [
-          "Pain points addressed for both users and restaurants. In the first month after release, pickup orders were 5% of all orders.",
+          "Pain points addressed for both users and restaurants. In the first month after release, pickup orders were about 5% of all orders.",
           "We also launched pickup on the web version."
         ]
       },
