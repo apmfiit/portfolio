@@ -24,9 +24,9 @@ export function HomeView({ locale }: { locale: Locale }) {
             {(() => {
               const tctx = { i: 0 };
               const TS = 16;
-              const [before, after = ""] = tr.tagline.split("\u{1F44B}");
+              const [before] = tr.tagline.split("\u{1F44B}");
               return (
-                <div className="flex items-center gap-3 text-[clamp(1rem,7vw_-_4.5px,2.25rem)] leading-[1.15] sm:gap-5">
+                <div className="flex items-center gap-3 text-[clamp(1.375rem,8vw_-_2px,2.25rem)] leading-[1.15] sm:gap-4">
                   <Image
                     src="/images/petr-avatar.webp"
                     width={1269}
@@ -34,14 +34,12 @@ export function HomeView({ locale }: { locale: Locale }) {
                     alt=""
                     unoptimized
                     loading="eager"
-                    className="soft-blur-in size-[2.3em] shrink-0 rounded-full object-cover"
+                    className="soft-blur-in size-[48px] shrink-0 rounded-full object-cover"
                   />
                   <h1 className="min-w-0 font-medium tracking-tight">
                     {revealChars(typo(before), tctx, 0, TS, "b")}
                     {" "}
                     {revealUnit(<WaveHand fitText />, tctx, 0, TS, "wave")}
-                    <br />
-                    {revealChars(typo(after), tctx, 0, TS, "a")}
                   </h1>
                 </div>
               );
