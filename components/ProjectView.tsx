@@ -47,15 +47,20 @@ function typoSeg(s: string): React.ReactNode {
 function renderCallout(text: string, locale: Locale) {
   const [first, ...parts] = text.split("[redacted]");
   if (!parts.length) return renderPara(text);
+  // Keep the entire comparison together when it fits, including its preposition.
+  const prefix = first.match(/(?:с|from) $/u)?.[0] ?? "";
   return (
     <>
-      {renderPara(first)}
-      {parts.map((part, i) => (
-        <span key={i}>
-          <RedactedMetric en={locale === "en"} />
-          {renderPara(part)}
-        </span>
-      ))}
+      {renderPara(first.slice(0, first.length - prefix.length))}
+      <span className={styles.metricRange}>
+        {prefix.trimEnd()}{prefix && "\u00a0"}
+        {parts.map((part, i) => (
+          <span key={i}>
+            <RedactedMetric en={locale === "en"} />
+            {renderPara(part)}
+          </span>
+        ))}
+      </span>
     </>
   );
 }

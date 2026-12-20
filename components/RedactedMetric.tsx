@@ -17,9 +17,9 @@ export function RedactedMetric({ en }: { en: boolean }) {
       if (!active) return;
       const dust = document.createElement("x-obscured");
       dust.textContent = "\u2003\u2003\u2003";
-      dust.setAttribute("density", "1.5");
+      dust.setAttribute("density", String(2.4 / (window.devicePixelRatio || 1)));
       dust.setAttribute("expand", "0.1em");
-      dust.setAttribute("speed", "0.55");
+      dust.setAttribute("speed", "0.3");
       node.appendChild(dust);
     }).catch(() => { /* Keep the static mask if loading fails. */ });
     return () => {
