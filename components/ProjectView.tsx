@@ -5,6 +5,7 @@ import { Locale, projects, t } from "@/content";
 import { blur } from "@/content/blur";
 import { imageMeta } from "@/content/imageMeta";
 import { typo } from "@/lib/typo";
+import { RedactedMetric } from "./RedactedMetric";
 import { Nav } from "./Nav";
 import { FadeIn } from "./FadeIn";
 import { Footer } from "./Footer";
@@ -39,6 +40,22 @@ function typoSeg(s: string): React.ReactNode {
       {lead}
       {core ? typo(core) : ""}
       {trail}
+    </>
+  );
+}
+
+function renderCallout(text: string, locale: Locale) {
+  const [first, ...parts] = text.split("[redacted]");
+  if (!parts.length) return renderPara(text);
+  return (
+    <>
+      {renderPara(first)}
+      {parts.map((part, i) => (
+        <span key={i}>
+          <RedactedMetric en={locale === "en"} />
+          {renderPara(part)}
+        </span>
+      ))}
     </>
   );
 }
@@ -192,7 +209,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                             key={i}
                             className="reading-copy"
                           >
-                            {renderPara(para)}
+                            {renderCallout(para, locale)}
                           </p>
                         ))}
                       </div>

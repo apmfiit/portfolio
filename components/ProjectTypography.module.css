@@ -60,3 +60,26 @@
 .article section:has(> h2) > p:first-child {
   margin-bottom: -8px;
 }
+
+.metricMask {
+  display: inline-block;
+  position: relative;
+  width: 3.2em;
+  height: 1.06em;
+  vertical-align: -0.15em;
+  border-radius: 0.3em;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  background-image: radial-gradient(circle, color-mix(in srgb, currentColor 28%, transparent) 0.6px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.metricMask > x-obscured {
+  position: absolute;
+  left: 0.1em;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+}

@@ -14,6 +14,10 @@ for (const locale of ["ru", "en"]) {
     const html = fs.readFileSync(path.join(root, "out", url, "index.html"), "utf8");
     assert.ok(html.includes(`<html lang="${locale}"`), `Wrong language: ${url}`);
     assert.ok(html.includes(`<link rel="canonical" href="https://petrafanasyev.com${url}"`), `Wrong canonical: ${url}`);
+    if (route === "/work/vtb-push-onboarding/") {
+      assert.equal((html.match(/<span class="sr-only">(?:Exact figure withheld|Точное значение скрыто)<\/span>/g) || []).length, 2, "Expected two accessible redactions");
+      assert.doesNotMatch(html, /\d[.,]\d+\s*(?:млн|M\b|million)/i, "Keep absolute registration figures out of the export");
+    }
     for (const [lang, href] of [["ru", route], ["en", `/en${route}`]]) {
       assert.ok(html.includes(`hrefLang="${lang}" href="https://petrafanasyev.com${href}"`), `Wrong alternate: ${url}`);
     }
