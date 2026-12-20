@@ -8,32 +8,32 @@
       "company": "ВТБ",
       "href": "https://www.vtb.ru/personal/online-servisy/vtb-online/",
       "role": {
-        "en": "Senior Product Designer",
-        "ru": "Старший продуктовый дизайнер"
+        "en": "Notifications and internal tools",
+        "ru": "Уведомления и внутренние сервисы"
       }
     },
     {
       "year": {
-        "en": "2024",
-        "ru": "2024"
+        "en": "2024 – 2025",
+        "ru": "2024 – 2025"
       },
       "company": "KUPIKOD",
       "href": "https://kupikod.com/",
       "role": {
-        "en": "Product Designer",
-        "ru": "Продуктовый дизайнер"
+        "en": "Digital goods marketplace",
+        "ru": "Маркетплейс цифровых товаров"
       }
     },
     {
       "year": {
-        "en": "2020",
-        "ru": "2020"
+        "en": "2020 – 2024",
+        "ru": "2020 – 2024"
       },
       "company": "Ykt.Ru",
       "href": "https://ykt.ru/about",
       "role": {
-        "en": "Product Designer",
-        "ru": "Продуктовый дизайнер"
+        "en": "Ecosystem of local services",
+        "ru": "Экосистема городских сервисов"
       }
     }
   ]
