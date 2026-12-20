@@ -18,7 +18,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <>
       <Nav locale={locale} />
 
-      <main className="flex justify-center px-5 sm:px-6 pt-16 pb-10">
+      <main className="flex justify-center px-5 sm:px-6 pt-12 sm:pt-16 pb-10">
         <div className="w-full max-w-[1800px]">
           <section className="flex flex-col gap-8">
             {(() => {
@@ -121,7 +121,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </section>
 
         <FadeIn delay={0.05}>
-          <section className="mt-20">
+          <section className="mt-16 sm:mt-20">
             <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[1025px]:grid-cols-2">
               {projects.map((p) => (
                 <ProjectCard
