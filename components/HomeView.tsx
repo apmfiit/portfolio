@@ -18,7 +18,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <>
       <Nav locale={locale} />
 
-      <main className="flex justify-center px-6 pt-16 pb-10">
+      <main className="flex justify-center px-5 sm:px-6 pt-16 pb-10">
         <div className="w-full max-w-[1800px]">
           <section className="flex flex-col gap-8">
             {(() => {

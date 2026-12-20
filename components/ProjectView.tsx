@@ -101,7 +101,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
   return (
     <>
       <Nav locale={locale} />
-      <main className="flex justify-center px-6 pt-6 pb-10">
+      <main className="flex justify-center px-5 sm:px-6 pt-6 pb-10">
         <div className="w-full max-w-[1800px]">
         <div className={styles.caseGrid}>
         <aside className="lg:col-start-1 lg:row-start-1 lg:justify-self-start lg:self-start lg:sticky lg:top-24 lg:w-full lg:max-w-[var(--toc-width)]">

@@ -71,7 +71,7 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
   return (
     <>
     <header className={`${sticky ? "sticky top-0" : "relative"} z-30 backdrop-blur-[20px] bg-[color:var(--background)]/70 border-b border-rule`}>
-      <div className="flex justify-center px-6 py-4">
+      <div className="flex justify-center px-5 sm:px-6 py-4">
         <div className="flex w-full max-w-[1800px] items-center justify-between gap-6 text-[15px] uppercase tracking-[-0.02em]">
         {NameBlock}
 
@@ -171,7 +171,7 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
           doesn't trap fixed positioning (that left the panel transparent/clipped) */}
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-[color:var(--background)] lg:hidden">
-          <div className="flex items-center justify-between gap-6 border-b border-rule px-6 py-4 text-[15px] uppercase tracking-[-0.02em]">
+          <div className="flex items-center justify-between gap-6 border-b border-rule px-5 sm:px-6 py-4 text-[15px] uppercase tracking-[-0.02em]">
             {NameBlock}
             <button
               type="button"
@@ -193,7 +193,7 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               </svg>
             </button>
           </div>
-          <nav className="flex flex-col gap-7 px-6 pt-10 pb-10 text-[15px] uppercase tracking-[-0.02em] text-muted">
+          <nav className="flex flex-col gap-7 px-5 sm:px-6 pt-10 pb-10 text-[15px] uppercase tracking-[-0.02em] text-muted">
             <Link
               href={aboutHref}
               onClick={() => setOpen(false)}
@@ -235,7 +235,7 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               {otherCode}
             </Link>
           </nav>
-          <div className="mt-auto px-6 pb-10">
+          <div className="mt-auto px-5 sm:px-6 pb-10">
             <ThemeToggle />
           </div>
         </div>
