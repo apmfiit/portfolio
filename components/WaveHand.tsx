@@ -10,7 +10,7 @@ const SRC = "/images/wave.png";
    the browser reuses the finished image and it never replays. On mount (and on bfcache
    restore) we change the URL fragment to force a re-decode from cache — restarting the
    animation without re-downloading the file. */
-export function WaveHand({ size = 36 }: { size?: number }) {
+export function WaveHand({ size = 36, fitText = false }: { size?: number; fitText?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function WaveHand({ size = 36 }: { size?: number }) {
         loading="eager"
         decoding="async"
         draggable={false}
-        style={{ width: size, height: size, display: "block" }}
+        style={{ width: fitText ? "1em" : size, height: fitText ? "1em" : size, display: "block" }}
       />
     </span>
   );

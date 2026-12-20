@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Locale, experience, projects, t } from "@/content";
 import { Nav } from "./Nav";
 import { ProjectCard } from "./ProjectCard";
@@ -24,47 +25,25 @@ export function HomeView({ locale }: { locale: Locale }) {
               const tctx = { i: 0 };
               const TS = 16;
               const [before, after = ""] = tr.tagline.split("\u{1F44B}");
-              const comp = locale === "en" ? "VTB" : "ВТБ";
-              const idx = after.lastIndexOf(comp);
               return (
-                <h1 className="text-3xl font-medium leading-[1.15] tracking-tight sm:text-4xl">
-                  {revealChars(typo(before), tctx, 0, TS, "b")}
-                  <span style={{ whiteSpace: "pre" }}> </span>
-                  {revealUnit(<WaveHand />, tctx, 0, TS, "wave")}
-                  <br className="hidden sm:block" />
-                  {(() => {
-                    if (idx === -1) return revealChars(typo(after), tctx, 0, TS, "a");
-                    // Предлог перед знаком ВТБ («в»/«at») уносим ВНУТРЬ неразрывного
-                    // блока, иначе он повисает в конце строки при переносе.
-                    const beforeVtb = typo(after.slice(0, idx));
-                    const m = beforeVtb.match(/^([\s\S]*\s)(\p{L}{1,2})$/u);
-                    const head = m ? m[1] : beforeVtb;
-                    const prep = m ? m[2] : "";
-                    return [
-                      ...revealChars(head, tctx, 0, TS, "h"),
-                      revealUnit(
-                        <span className="whitespace-nowrap">
-                          {prep}
-                          {" "}
-                          <VtbMark
-                            className="inline-block h-[0.47em] w-[0.77em]"
-                            style={{
-                              verticalAlign: "0.43em",
-                              marginLeft: "0.18em",
-                              marginRight: "0.18em",
-                            }}
-                          />
-                          {comp}
-                        </span>,
-                        tctx,
-                        0,
-                        TS,
-                        "vtb",
-                      ),
-                      ...revealChars(after.slice(idx + comp.length), tctx, 0, TS, "t"),
-                    ];
-                  })()}
-                </h1>
+                <div className="flex items-center gap-3 text-[clamp(1rem,7vw_-_4.5px,2.25rem)] leading-[1.15] sm:gap-5">
+                  <Image
+                    src="/images/petr-avatar.webp"
+                    width={1269}
+                    height={1239}
+                    alt=""
+                    unoptimized
+                    loading="eager"
+                    className="soft-blur-in size-[2.3em] shrink-0 rounded-full object-cover"
+                  />
+                  <h1 className="min-w-0 font-medium tracking-tight">
+                    {revealChars(typo(before), tctx, 0, TS, "b")}
+                    {" "}
+                    {revealUnit(<WaveHand fitText />, tctx, 0, TS, "wave")}
+                    <br />
+                    {revealChars(typo(after), tctx, 0, TS, "a")}
+                  </h1>
+                </div>
               );
             })()}
 
@@ -78,7 +57,26 @@ export function HomeView({ locale }: { locale: Locale }) {
                     <p>
                       {tr.taglineSub.split("\n").map((line, li) => (
                         <span key={li} className="block">
-                          {revealWords(typo(line), dctx, DB, DS, "l" + li)}
+                          {line.split(/(в ВТБ\.?|at VTB\.?)/).map((part, i) => {
+                            const key = "l" + li + "-" + i;
+                            if (i % 2 === 0) {
+                              return revealWords(typo(part), dctx, DB, DS, key);
+                            }
+                            const [prep, company] = part.split(" ");
+                            return [
+                              " ",
+                              revealUnit(
+                                <span className="whitespace-nowrap">
+                                  {prep}{" "}
+                                  <span aria-hidden="true">
+                                    <VtbMark className="mr-[0.16em] inline-block h-[0.49em] w-[0.8em] align-[0.22em]" />
+                                  </span>
+                                  {company}
+                                </span>,
+                                dctx, DB, DS, key,
+                              ),
+                            ];
+                          })}
                         </span>
                       ))}
                     </p>
