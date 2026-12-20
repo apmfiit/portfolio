@@ -986,11 +986,11 @@
   {
     "slug": "ykt-jobs",
     "company": "Ykt.Ru",
-    "year": "2025",
+    "year": "2024",
     "cover": "/images/ykt-jobs.png",
     "status": {
-      "ru": "На проде",
-      "en": "Shipped"
+      "ru": "Дизайн",
+      "en": "Design"
     },
     "headline": {
       "ru": "Редизайн сервиса по поиску работы и персонала",
@@ -1006,8 +1006,8 @@
         "en": "Lead Designer, feature lead"
       },
       "timeline": {
-        "ru": "Q3 2023 - Q1 2024",
-        "en": "Q3 2023 - Q1 2024"
+        "ru": "III кв. 2023 – I кв. 2024",
+        "en": "Q3 2023 – Q1 2024"
       },
       "team": {
         "ru": [
