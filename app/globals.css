@@ -413,3 +413,25 @@ a {
 .nav-trim a {
   text-box: trim-both cap alphabetic;
 }
+
+/* Keep the icon's space reserved so the header doesn't shift on hover. */
+@media (min-width: 64rem) and (hover: hover) {
+  a[data-cv] > svg {
+    opacity: 0;
+  }
+
+  a[data-cv]:is(:hover, :focus-visible) > svg {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a[data-cv] > svg {
+      translate: -4px 0;
+      transition: opacity 200ms ease, translate 200ms ease;
+    }
+
+    a[data-cv]:is(:hover, :focus-visible) > svg {
+      translate: 0 0;
+    }
+  }
+}
