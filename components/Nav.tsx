@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { LayoutGroup, motion } from "motion/react";
 import { cvHref, Locale, links, t } from "@/content";
 import { CopyEmail } from "./CopyEmail";
-import { ExternalLinkIcon } from "./icons";
+import { DownloadIcon, ExternalLinkIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navSpring = { type: "spring", stiffness: 500, damping: 30, mass: 0.6 } as const;
@@ -101,13 +101,11 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
             <motion.span layout="position" transition={navSpring} className="inline-flex">
               <a
                 href={cvHref(locale)}
-                download={isEn || undefined}
-                target={isEn ? undefined : "_blank"}
-                rel="noreferrer"
+                download
                 className="group/link inline-flex items-center gap-1 hover:text-foreground transition-colors"
               >
                 {tr.cv}
-                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
               </a>
             </motion.span>
             <Link href={aboutHref} className="hover:text-foreground transition-colors">
@@ -145,12 +143,11 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
           </span>
           <a
             href={cvHref(locale)}
-            download={isEn || undefined}
-            target={isEn ? undefined : "_blank"}
-            rel="noreferrer"
-            className="hover:text-foreground transition-colors"
+            download
+            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
             {tr.cv}
+            <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
           </a>
           <button
             type="button"
@@ -221,14 +218,12 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
             />
             <a
               href={cvHref(locale)}
-              download={isEn || undefined}
-              target={isEn ? undefined : "_blank"}
-              rel="noreferrer"
+              download
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
             >
               {tr.cv}
-              <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+              <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
             </a>
             <Link
               href={otherHref}

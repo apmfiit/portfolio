@@ -8,7 +8,7 @@ import { FadeIn } from "./FadeIn";
 import { FrostLink } from "./FrostLink";
 import { VtbMark } from "./VtbMark";
 import { CopyEmail } from "./CopyEmail";
-import { ExternalLinkIcon } from "./icons";
+import { DownloadIcon, ExternalLinkIcon } from "./icons";
 import { ZoomableImage } from "./ZoomableImage";
 import { PinIcon } from "./PinIcon";
 import { UkFlag } from "./UkFlag";
@@ -283,15 +283,13 @@ export function AboutView({ locale }: { locale: Locale }) {
                 />
                 <a
                   href={cvHref(locale)}
-                  download={isEn || undefined}
-                  target={isEn ? undefined : "_blank"}
-                  rel="noreferrer"
+                  download
                   className="group/link inline-flex items-center gap-1"
                 >
                   <span className="underline underline-offset-4 decoration-foreground/40 transition-colors group-hover/link:decoration-foreground">
                     {tr.cv}
                   </span>
-                  <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                  <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
                 </a>
               </div>
             </Section>
