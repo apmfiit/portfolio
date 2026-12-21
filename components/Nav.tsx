@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { cvHref, Locale, links, t } from "@/content";
+import { Locale, links, t } from "@/content";
 import { CopyEmail } from "./CopyEmail";
-import { DownloadIcon, ExternalLinkIcon } from "./icons";
+import { CvLink } from "./CvLink";
+import { ExternalLinkIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navSpring = { type: "spring", stiffness: 500, damping: 30, mass: 0.6 } as const;
@@ -99,14 +100,11 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               />
             </motion.span>
             <motion.span layout="position" transition={navSpring} className="inline-flex">
-              <a
-                href={cvHref(locale)}
-                download
+              <CvLink locale={locale}
                 className="group/link inline-flex items-center gap-1 hover:text-foreground transition-colors"
               >
                 {tr.cv}
-                <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
-              </a>
+              </CvLink>
             </motion.span>
             <Link href={aboutHref} className="hover:text-foreground transition-colors">
               {tr.about}
@@ -141,14 +139,11 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               className="uppercase hover:text-foreground"
             />
           </span>
-          <a
-            href={cvHref(locale)}
-            download
+          <CvLink locale={locale}
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
             {tr.cv}
-            <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
-          </a>
+          </CvLink>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -216,15 +211,12 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               copiedLabel={isEn ? "Copied" : "Скопировано"}
               className="uppercase text-left hover:text-foreground"
             />
-            <a
-              href={cvHref(locale)}
-              download
+            <CvLink locale={locale}
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
             >
               {tr.cv}
-              <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
-            </a>
+            </CvLink>
             <Link
               href={otherHref}
               onClick={() => setOpen(false)}

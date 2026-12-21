@@ -92,7 +92,7 @@ export function Analytics() {
       if (target.dataset.nextCase) trackGoal("next_case_click", { ...params, next_case: target.dataset.nextCase });
       const company = target.closest<HTMLElement>("[data-experience-company]");
       if (company) trackGoal("experience_link_click", { ...params, company: company.dataset.experienceCompany ?? "" });
-      if (target.href === links.cv) trackGoal("resume_click", params);
+      if (target.hasAttribute("data-cv")) trackGoal("resume_click", params);
       if (target.href === links.telegram) trackGoal("telegram_click", params);
       const nextUrl = new URL(target.href);
       if (nextUrl.origin !== location.origin || nextUrl.pathname !== pathname) {

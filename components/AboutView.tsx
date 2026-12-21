@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cvHref, Locale, about, links, t } from "@/content";
+import { Locale, about, links, t } from "@/content";
 import { blur } from "@/content/blur";
 import { imageMeta } from "@/content/imageMeta";
 import { typo } from "@/lib/typo";
@@ -8,7 +8,8 @@ import { FadeIn } from "./FadeIn";
 import { FrostLink } from "./FrostLink";
 import { VtbMark } from "./VtbMark";
 import { CopyEmail } from "./CopyEmail";
-import { DownloadIcon, ExternalLinkIcon } from "./icons";
+import { CvLink } from "./CvLink";
+import { ExternalLinkIcon } from "./icons";
 import { ZoomableImage } from "./ZoomableImage";
 import { PinIcon } from "./PinIcon";
 import { UkFlag } from "./UkFlag";
@@ -281,16 +282,13 @@ export function AboutView({ locale }: { locale: Locale }) {
                   copiedLabel={isEn ? "Copied" : "Скопировано"}
                   className="uppercase underline underline-offset-4 decoration-foreground/40 transition-colors hover:decoration-foreground"
                 />
-                <a
-                  href={cvHref(locale)}
-                  download
+                <CvLink locale={locale}
                   className="group/link inline-flex items-center gap-1"
                 >
                   <span className="underline underline-offset-4 decoration-foreground/40 transition-colors group-hover/link:decoration-foreground">
                     {tr.cv}
                   </span>
-                  <DownloadIcon className="h-3.5 w-3.5 shrink-0" />
-                </a>
+                </CvLink>
               </div>
             </Section>
           </FadeIn>
