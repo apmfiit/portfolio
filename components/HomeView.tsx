@@ -67,7 +67,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                                 <span className="whitespace-nowrap">
                                   {prep}{" "}
                                   <span aria-hidden="true">
-                                    <VtbMark className="mr-[0.16em] inline-block h-[0.49em] w-[0.8em] align-[0.22em]" />
+                                    <VtbMark className="ml-[3px] mr-[0.16em] inline-block h-[0.49em] w-[0.8em] align-[0.22em]" />
                                   </span>
                                   {company}
                                 </span>,
