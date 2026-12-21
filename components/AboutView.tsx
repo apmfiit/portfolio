@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Locale, about, links, t } from "@/content";
+import { cvHref, Locale, about, links, t } from "@/content";
 import { blur } from "@/content/blur";
 import { imageMeta } from "@/content/imageMeta";
 import { typo } from "@/lib/typo";
@@ -282,8 +282,9 @@ export function AboutView({ locale }: { locale: Locale }) {
                   className="uppercase underline underline-offset-4 decoration-foreground/40 transition-colors hover:decoration-foreground"
                 />
                 <a
-                  href={links.cv}
-                  target="_blank"
+                  href={cvHref(locale)}
+                  download={isEn || undefined}
+                  target={isEn ? undefined : "_blank"}
                   rel="noreferrer"
                   className="group/link inline-flex items-center gap-1"
                 >

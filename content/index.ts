@@ -107,4 +107,5 @@ export const projects = projectData as unknown as Project[];
 export const experience = experienceData.items as unknown as Experience[];
 export const about = aboutData as unknown as About;
 export const links = site.links as Links;
+export const cvHref = (locale: Locale) => locale === "en" ? "/Petr-Afanasyev-CV-EN.pdf" : links.cv;
 export const t = site.t as unknown as Translations;

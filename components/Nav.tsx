@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { Locale, links, t } from "@/content";
+import { cvHref, Locale, links, t } from "@/content";
 import { CopyEmail } from "./CopyEmail";
 import { ExternalLinkIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
@@ -100,8 +100,9 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
             </motion.span>
             <motion.span layout="position" transition={navSpring} className="inline-flex">
               <a
-                href={links.cv}
-                target="_blank"
+                href={cvHref(locale)}
+                download={isEn || undefined}
+                target={isEn ? undefined : "_blank"}
                 rel="noreferrer"
                 className="group/link inline-flex items-center gap-1 hover:text-foreground transition-colors"
               >
@@ -143,8 +144,9 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
             />
           </span>
           <a
-            href={links.cv}
-            target="_blank"
+            href={cvHref(locale)}
+            download={isEn || undefined}
+            target={isEn ? undefined : "_blank"}
             rel="noreferrer"
             className="hover:text-foreground transition-colors"
           >
@@ -218,8 +220,9 @@ export function Nav({ locale, sticky = true }: { locale: Locale; sticky?: boolea
               className="uppercase text-left hover:text-foreground"
             />
             <a
-              href={links.cv}
-              target="_blank"
+              href={cvHref(locale)}
+              download={isEn || undefined}
+              target={isEn ? undefined : "_blank"}
               rel="noreferrer"
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"

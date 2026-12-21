@@ -7,6 +7,9 @@ const root = path.join(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "content/projects.generated.json"), "utf8"));
 const files = fs.readdirSync(path.join(root, "content/data/projects")).filter((f) => f.endsWith(".json"));
 assert.equal(catalog.length, files.length, "Every CMS case must appear in the catalog");
+const ruCV = require("../content/data/site.json").links.cv;
+const enCV = "/Petr-Afanasyev-CV-EN.pdf";
+assert.ok(fs.existsSync(path.join(root, "out", enCV)), "English CV must ship with the site");
 for (const locale of ["ru", "en"]) {
   const prefix = locale === "en" ? "/en" : "";
   for (const route of ["/", "/about/", ...catalog.map((p) => `/work/${p.slug}/`)]) {
@@ -14,6 +17,8 @@ for (const locale of ["ru", "en"]) {
     const html = fs.readFileSync(path.join(root, "out", url, "index.html"), "utf8");
     assert.ok(html.includes(`<html lang="${locale}"`), `Wrong language: ${url}`);
     assert.ok(html.includes(`<link rel="canonical" href="https://petrafanasyev.com${url}"`), `Wrong canonical: ${url}`);
+    const [cv, otherCV] = locale === "en" ? [enCV, ruCV] : [ruCV, enCV];
+    assert.ok(html.includes(`href="${cv}"`) && !html.includes(`href="${otherCV}"`), `Wrong CV link: ${url}`);
     if (route === "/work/vtb-push-onboarding/") {
       assert.equal((html.match(/<span class="sr-only">(?:Exact figure withheld|Точное значение скрыто)<\/span>/g) || []).length, 2, "Expected two accessible redactions");
       assert.doesNotMatch(html, /\d[.,]\d+\s*(?:млн|M\b|million)/i, "Keep absolute registration figures out of the export");
