@@ -10,6 +10,13 @@ import { Footer } from "./Footer";
 import { typo } from "@/lib/typo";
 import { revealChars, revealWords, revealUnit } from "@/lib/reveal";
 
+// Keep the case-to-case navigation independent of the homepage order.
+const homeProjects = projects.filter((p) => p.slug !== "vtb-template-constructor" && p.slug !== "ykt-jobs");
+const jobs = projects.find((p) => p.slug === "ykt-jobs");
+const constructorCase = projects.find((p) => p.slug === "vtb-template-constructor");
+if (jobs) homeProjects.splice(1, 0, jobs);
+if (constructorCase) homeProjects.push(constructorCase);
+
 export function HomeView({ locale }: { locale: Locale }) {
   const tr = t[locale];
   const workPrefix = locale === "en" ? "/en/work" : "/work";
@@ -123,7 +130,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <FadeIn delay={0.05}>
           <section className="mt-16 sm:mt-20">
             <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[1025px]:grid-cols-2">
-              {projects.map((p) => (
+              {homeProjects.map((p) => (
                 <ProjectCard
                   key={p.slug}
                   project={p}
