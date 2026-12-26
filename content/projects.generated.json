@@ -72,19 +72,15 @@
           "en": "Context"
         },
         "heading": {
-          "ru": "Пуш-уведомления — самый дешёвый и надёжный канал банка к клиенту.",
-          "en": "Pushes are how a bank reaches a client cheaply and reliably."
+          "ru": "Как клиенты управляют уведомлениями в ВТБ Онлайн",
+          "en": "How customers manage notifications in VTB Online"
         },
         "body": {
           "ru": [
-            "Я продуктовый дизайнер команды канальных приложений в кластере нотификаций банка ВТБ. Если по-человечески — отвечаю за то, как клиент подключает, отключает и в целом взаимодействует с уведомлениями внутри мобильного банка ВТБ.",
-            "Кластер нотификаций повышает проникновение пушей. Чем больше клиентов на пушах и меньше на СМС — тем меньше расходы банка. СМС стоят денег, пуши практически бесплатные, поэтому глобальная стратегия — максимально увести коммуникации в пуши.",
-            "Звучит просто, но на пути клиента к пушам много препятствий. Одно из них — неудобный процесс подключения, которым я и занялся."
+            "Я отвечаю за дизайн настроек уведомлений в ВТБ Онлайн. В этом кейсе расскажу, как я упростил повторное подключение пушей."
           ],
           "en": [
-            "I'm a product designer in the channel-apps team inside the notifications cluster at VTB. In plain terms — I own how a client enables, disables and generally interacts with notifications inside the VTB mobile bank.",
-            "The cluster raises push penetration. More clients on pushes and fewer on SMS means lower costs — SMS are expensive, pushes are practically free, so the strategy is to move communications to pushes wherever we can.",
-            "Sounds simple, but there are a lot of obstacles on the way. One of them — an inconvenient enablement flow — is what I took on."
+            "I design notification settings for VTB Online. This case study shows how I made it easier to turn push notifications back on."
           ]
         },
         "images": [
@@ -100,25 +96,19 @@
           "en": "Where the task came from"
         },
         "heading": {
-          "ru": "«Оптимизируй как-то клиентские пути подключения пушей»",
-          "en": "“Optimize the client paths for enabling pushes — somehow.”"
+          "ru": "Чтобы подключить пуши, нужно было изменить две настройки",
+          "en": "Turning on push notifications required changing two settings"
         },
         "body": {
           "ru": [
-            "Задачу поставили в общих чертах. У банка был курс на максимальный отказ от СМС, и нужно было помочь клиентам подключать пуши быстрее и проще.",
-            "Для начала поставил встречу с тимлидом и сел писать понимание задачи.",
-            "Миссия: упростить включение и отключение пушей. На тот момент пользователю нужно было разбираться с двумя разными тоглами в двух разных местах — дать разрешение в системе и дополнительно включить внутренний тогл в приложении ВТБ.",
-            "Цель в мире бизнеса: поднять проникновение пушей среди пользователей ВТБ Онлайн. Чем выше проникновение, тем меньше банк тратит на СМС.",
-            "Аудитория: активная клиентская база ВТБ. Поддерживаем Android (нативное приложение) и iOS PWA (нативки на iOS пока нет, но есть веб-ярлык, через который пуши работают).",
-            "Критерии успеха: рост доли пользователей с подключёнными пушами."
+            "Клиент мог разрешить уведомления в настройках телефона и всё равно не получать пуши. В ВТБ Онлайн был ещё один переключатель, который тоже нужно было включить.",
+            "Моя задача — упростить подключение пушей и помочь клиенту понять, что делать, если уведомления не приходят.",
+            "Я разобрал два сценария — в приложении на Android и в веб-версии на iOS. Успех решения оценивали по доле пользователей с подключёнными пушами."
           ],
           "en": [
-            "The brief from leadership was that broad. The bank had a course to maximally move away from SMS — clients had to be able to enable pushes faster and easier.",
-            "I set up a meeting with my team lead and sat down to write the task understanding.",
-            "Mission: simplify enabling and disabling pushes. At the time a user had to deal with two different toggles in two different places — granting OS permission, plus a separate in-app toggle inside the VTB app.",
-            "Business goal: raise push penetration across VTB Online users. Higher penetration → lower SMS spend.",
-            "Audience: VTB's active client base. We support Android (native app) and iOS PWA (no native iOS app yet, but pushes work through the web shortcut).",
-            "Success criterion: growth of the share of users with pushes enabled."
+            "Customers could allow notifications in their phone settings and still receive no alerts. They also had to turn on a separate switch in VTB Online.",
+            "My goal was to simplify setup and help customers understand what to do if they weren’t receiving notifications.",
+            "I reviewed the Android app and the iOS web app. We tracked the share of users with push notifications enabled to assess the change."
           ]
         },
         "images": [
@@ -282,19 +272,17 @@
           "en": "Release"
         },
         "heading": {
-          "ru": "Часть пользователей молча переехала с СМС на пуши — и стала жаловаться",
-          "en": "Some users were quietly moved from SMS to pushes — and complained."
+          "ru": "Почему часть клиентов стала получать пуши вместо СМС",
+          "en": "Why some customers started receiving push notifications instead of SMS"
         },
         "body": {
           "ru": [
-            "Раскатили решение на небольшой процент пользователей. У некоторых пуши были разрешены в системе, но отключены внутренним тоглом в банке. Для этой аудитории новая логика означала: разрешено в системе → значит пуши идут. И они автоматически переехали с СМС на пуши.",
-            "Через какое-то время в поддержку начали приходить обращения: «Раньше у меня всё приходило по СМС. А теперь резко начали приходить пуши. Я что-то сделал не так?»",
-            "С точки зрения бизнеса — мы как раз этого и хотели, ради этого всё и делалось. С точки зрения пользователя — поведение продукта поменялось без предупреждения."
+            "Сначала мы выпустили обновление для небольшой группы клиентов. У некоторых из них уведомления были разрешены на телефоне, но отключены в приложении. После обновления приложение стало учитывать только настройки телефона.",
+            "Эти клиенты стали получать пуши вместо привычных СМС и обратились в поддержку. Они сами ничего не меняли, поэтому им было непонятно, почему уведомления стали приходить по-другому."
           ],
           "en": [
-            "We rolled out to a small slice of users. Some had pushes allowed in the OS but disabled by the bank's internal toggle. For them the new logic read: allowed at OS level → pushes go through. They were automatically moved from SMS to pushes.",
-            "Tickets started coming in: “I used to get everything by SMS. Now I'm suddenly getting pushes. Did I do something wrong?”",
-            "From the business side — this was exactly what we wanted. From the user's side — product behavior changed without warning."
+            "We first released the update to a small group of customers. Some had allowed notifications on their phones but turned them off in the app. After the update, only the phone settings applied.",
+            "These customers started receiving push notifications instead of SMS. They contacted support because they hadn’t changed any settings and didn’t understand why their alerts had changed."
           ]
         },
         "images": [
@@ -315,24 +303,22 @@
         },
         "body": {
           "ru": [
-            "На старте раскатки первые сигналы радовали: доля пользователей с подключёнными пушами росла, жалоб на сложность подключения в поддержке стало заметно меньше, появился новый класс обращений (про молчаливый переезд с СМС на пуши) — но это был сигнал к точечной доработке, а не к откату.",
+            "На старте раскатки первые сигналы радовали: доля пользователей с подключёнными пушами росла, жалоб на сложность подключения в поддержке стало заметно меньше, появился новый класс обращений (о переходе с СМС на пуши) — но это был сигнал к точечной доработке, а не к откату.",
             "Главное — флоу действительно стал короче в полтора-два раза, и это прямо заметно в продукте.",
             "Раскатка завершена: решение доступно 100% аудитории."
           ],
           "en": [
-            "Early in the rollout the signals were encouraging: push enablement was up, complaints about the enablement flow dropped noticeably, and the new class of complaints (the silent SMS→push migration) was a signal for a targeted follow-up, not a rollback.",
+            "Early in the rollout the signals were encouraging: push enablement was up, complaints about the enablement flow dropped noticeably, and the new class of complaints (the switch from SMS to push notifications) was a signal for a targeted follow-up, not a rollback.",
             "The main thing: the flow really did become 1.5–2× shorter, and it shows in the product.",
             "The rollout is complete: the solution is available to 100% of the audience."
           ]
         },
         "callout": {
           "ru": [
-            "В июне обновление стало доступно 85% аудитории. Число регистраций пуш-устройств за месяц выросло почти в полтора раза — с [redacted] до [redacted].",
-            "По регистрациям хорошо видно проникновение пушей: больше устройств на пушах — меньше расходов на резервные СМС."
+            "В июне обновление стало доступно 85% аудитории. Число регистраций пуш-устройств за месяц выросло почти в полтора раза — с [redacted] до [redacted]."
           ],
           "en": [
-            "In June, the rollout reached 85% of users. Monthly push-device registrations rose to nearly 1.5 times their previous level, from [redacted] to [redacted].",
-            "Registrations are a good proxy for push penetration: more devices on pushes — less spend on fallback SMS."
+            "In June, the rollout reached 85% of users. Monthly push-device registrations rose to nearly 1.5 times their previous level, from [redacted] to [redacted]."
           ]
         }
       },
