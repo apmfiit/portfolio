@@ -101,13 +101,13 @@
       "body": {
         "ru": [
           "Клиент мог разрешить уведомления в настройках телефона и всё равно не получать пуши. В ВТБ Онлайн был ещё один переключатель, который тоже нужно было включить.",
-          "Моя задача — упростить подключение пушей и помочь клиенту понять, что делать, если уведомления не приходят.",
-          "Я разобрал два сценария — в приложении на Android и в веб-версии на iOS. Успех решения оценивали по доле пользователей с подключёнными пушами."
+          "Цель проекта — увеличить долю клиентов с подключёнными пуш-уведомлениями. Для этого нужно было упростить подключение и устранить препятствия в пользовательском сценарии.",
+          "Я разобрал два сценария — в приложении на Android и в веб-версии на iOS."
         ],
         "en": [
           "Customers could allow notifications in their phone settings and still receive no alerts. They also had to turn on a separate switch in VTB Online.",
-          "My goal was to simplify setup and help customers understand what to do if they weren’t receiving notifications.",
-          "I reviewed the Android app and the iOS web app. We tracked the share of users with push notifications enabled to assess the change."
+          "Our goal was to increase the share of customers with push notifications enabled. We needed to simplify setup and remove the obstacles customers faced along the way.",
+          "I reviewed the setup flow in the Android app and the iOS web app."
         ]
       },
       "images": [
